@@ -28,11 +28,14 @@
 
 ## Знімки екрана
 
-| | |
-|---|---|
-| ![Бій](docs/images/1_bij.png) | ![Опис монстра](docs/images/2_opys_monstra.png) |
-| ![Екран бога](docs/images/3_boh.png) | ![Вибір фаху](docs/images/4_vybir_fakhu.png) |
-| ![Огляд персонажа](docs/images/5_personazh.png) | ![Навички](docs/images/6_navychky.png) |
+<p align="center">
+  <a href="docs/images/1_bij.png"><img src="docs/images/1_bij.png" alt="Бій" width="49%"></a>
+  <a href="docs/images/2_opys_monstra.png"><img src="docs/images/2_opys_monstra.png" alt="Опис монстра" width="49%"></a>
+  <a href="docs/images/3_boh.png"><img src="docs/images/3_boh.png" alt="Екран бога" width="49%"></a>
+  <a href="docs/images/4_vybir_fakhu.png"><img src="docs/images/4_vybir_fakhu.png" alt="Вибір фаху" width="49%"></a>
+  <a href="docs/images/5_personazh.png"><img src="docs/images/5_personazh.png" alt="Огляд персонажа" width="49%"></a>
+  <a href="docs/images/6_navychky.png"><img src="docs/images/6_navychky.png" alt="Навички" width="49%"></a>
+</p>
 
 ---
 
