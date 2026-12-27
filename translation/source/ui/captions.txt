@@ -1,0 +1,12 @@
+# Captions of the status panel. The game cuts or pads them to the old width.
+Health:  => Життя:
+HP:  => ОЖ:
+Magic:  => Магія:
+MP:  => ОМ:
+Noise:  => Шум:
+Place:  => Місце:
+Time: => Час:
+Turn: => Хід:
+Next:  => Далі:
+Gold: => Злато
+XL: => Рів:

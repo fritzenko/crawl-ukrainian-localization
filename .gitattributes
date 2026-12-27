@@ -1,0 +1,5 @@
+# Every file is kept byte for byte: the patch and the game data depend on their line endings.
+* -text
+*.png binary
+*.patch linguist-generated
+game/** linguist-generated

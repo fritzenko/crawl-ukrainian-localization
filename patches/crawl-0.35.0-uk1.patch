@@ -1,0 +1,2200 @@
+diff --git a/crawl-ref/settings/init.txt b/crawl-ref/settings/init.txt
+index b1c0867..5a88779 100644
+--- a/crawl-ref/settings/init.txt
++++ b/crawl-ref/settings/init.txt
+@@ -69,3 +69,5 @@
+ # Turn the shift-vi keys into safe move, instead of run.
+ # include = safe_move_shift.txt
+ 
++
++language = uk
+diff --git a/crawl-ref/source/MSVC/crawl.vcxproj b/crawl-ref/source/MSVC/crawl.vcxproj
+index 7136e59..dbf907e 100644
+--- a/crawl-ref/source/MSVC/crawl.vcxproj
++++ b/crawl-ref/source/MSVC/crawl.vcxproj
+@@ -1,4 +1,5 @@
+ <?xml version="1.0" encoding="utf-8"?>
++<!-- Changed for the unofficial Ukrainian version uk1, December 2026; see README-UK.md. -->
+ <Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+   <ItemGroup Label="ProjectConfigurations">
+     <ProjectConfiguration Include="Debug Tiles|Win32">
+@@ -81,7 +82,7 @@ python.exe util/gen-all.py</Command>
+     <ClCompile>
+       <Optimization>Disabled</Optimization>
+       <AdditionalIncludeDirectories>./include;.;..;../contrib/lua/src;../contrib/sqlite;../contrib/pcre;../rltiles;../contrib/sdl2/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+-      <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_CRT_SECURE_NO_WARNINGS;_USE_MATH_DEFINES;_ALLOW_KEYWORD_MACROS;WIZARD;USE_TILE;USE_TILE_LOCAL;PROPORTIONAL_FONT="..\\..\\contrib\\fonts\\DejaVuSans.ttf";MONOSPACED_FONT="..\\..\\contrib\\fonts\\DejaVuSansMono.ttf";USE_FT;FT_FREETYPE_H="freetype.h";USE_GL;USE_SDL;FULLDEBUG;CLUA_BINDINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
++      <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_CRT_SECURE_NO_WARNINGS;_USE_MATH_DEFINES;_ALLOW_KEYWORD_MACROS;WIZARD;USE_TILE;USE_TILE_LOCAL;PROPORTIONAL_FONT="DejaVuSans.ttf";MONOSPACED_FONT="DejaVuSansMono.ttf";USE_FT;FT_FREETYPE_H="freetype.h";USE_GL;USE_SDL;FULLDEBUG;CLUA_BINDINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+       <MinimalRebuild>false</MinimalRebuild>
+       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+       <PrecompiledHeader>Use</PrecompiledHeader>
+@@ -106,7 +107,7 @@ python.exe util/gen-all.py</Command>
+     <ClCompile>
+       <Optimization>Disabled</Optimization>
+       <AdditionalIncludeDirectories>./include;.;..;../contrib/lua/src;../contrib/sqlite;../contrib/pcre;../rltiles;../contrib/sdl2/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+-      <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_CRT_SECURE_NO_WARNINGS;_USE_MATH_DEFINES;_ALLOW_KEYWORD_MACROS;WIZARD;PROPORTIONAL_FONT="..\\..\\contrib\\fonts\\DejaVuSans.ttf";MONOSPACED_FONT="..\\..\\contrib\\fonts\\DejaVuSansMono.ttf";FT_FREETYPE_H="freetype.h";USE_GL;FULLDEBUG;CLUA_BINDINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
++      <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_CRT_SECURE_NO_WARNINGS;_USE_MATH_DEFINES;_ALLOW_KEYWORD_MACROS;WIZARD;PROPORTIONAL_FONT="DejaVuSans.ttf";MONOSPACED_FONT="DejaVuSansMono.ttf";FT_FREETYPE_H="freetype.h";USE_GL;FULLDEBUG;CLUA_BINDINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+       <MinimalRebuild>false</MinimalRebuild>
+       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+       <PrecompiledHeader>Use</PrecompiledHeader>
+@@ -134,7 +135,7 @@ python.exe util/gen-all.py</Command>
+     <ClCompile>
+       <Optimization>Disabled</Optimization>
+       <AdditionalIncludeDirectories>./include;.;..;../contrib/lua/src;../contrib/sqlite;../contrib/pcre;../rltiles;../contrib/sdl2/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+-      <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_CRT_SECURE_NO_WARNINGS;_USE_MATH_DEFINES;_ALLOW_KEYWORD_MACROS;WIZARD;USE_TILE;USE_TILE_LOCAL;PROPORTIONAL_FONT="..\\..\\contrib\\fonts\\DejaVuSans.ttf";MONOSPACED_FONT="..\\..\\contrib\\fonts\\DejaVuSansMono.ttf";USE_FT;FT_FREETYPE_H="freetype.h";USE_GL;USE_SDL;FULLDEBUG;CLUA_BINDINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
++      <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_CRT_SECURE_NO_WARNINGS;_USE_MATH_DEFINES;_ALLOW_KEYWORD_MACROS;WIZARD;USE_TILE;USE_TILE_LOCAL;PROPORTIONAL_FONT="DejaVuSans.ttf";MONOSPACED_FONT="DejaVuSansMono.ttf";USE_FT;FT_FREETYPE_H="freetype.h";USE_GL;USE_SDL;FULLDEBUG;CLUA_BINDINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+       <MinimalRebuild>false</MinimalRebuild>
+       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+       <PrecompiledHeader>Use</PrecompiledHeader>
+@@ -161,7 +162,7 @@ python.exe util/gen-all.py</Command>
+     <ClCompile>
+       <Optimization>Disabled</Optimization>
+       <AdditionalIncludeDirectories>./include;.;..;../contrib/lua/src;../contrib/sqlite;../contrib/pcre;../rltiles;../contrib/sdl2/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+-      <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_CRT_SECURE_NO_WARNINGS;_USE_MATH_DEFINES;_ALLOW_KEYWORD_MACROS;WIZARD;PROPORTIONAL_FONT="..\\..\\contrib\\fonts\\DejaVuSans.ttf";MONOSPACED_FONT="..\\..\\contrib\\fonts\\DejaVuSansMono.ttf";FT_FREETYPE_H="freetype.h";USE_GL;FULLDEBUG;CLUA_BINDINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
++      <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_CRT_SECURE_NO_WARNINGS;_USE_MATH_DEFINES;_ALLOW_KEYWORD_MACROS;WIZARD;PROPORTIONAL_FONT="DejaVuSans.ttf";MONOSPACED_FONT="DejaVuSansMono.ttf";FT_FREETYPE_H="freetype.h";USE_GL;FULLDEBUG;CLUA_BINDINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+       <MinimalRebuild>false</MinimalRebuild>
+       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+       <PrecompiledHeader>Use</PrecompiledHeader>
+@@ -184,7 +185,7 @@ python.exe util/gen-all.py</Command>
+   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release Tiles|Win32'">
+     <ClCompile>
+       <AdditionalIncludeDirectories>./include;../sdl2;.;..;../contrib/lua/src;../contrib/sqlite;../contrib/pcre;../rltiles;../contrib/sdl2/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+-      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_CRT_SECURE_NO_WARNINGS;_USE_MATH_DEFINES;_ALLOW_KEYWORD_MACROS;WIZARD;USE_TILE;USE_TILE_LOCAL;PROPORTIONAL_FONT="..\\..\\contrib\\fonts\\DejaVuSans.ttf";MONOSPACED_FONT="..\\..\\contrib\\fonts\\DejaVuSansMono.ttf";USE_FT;FT_FREETYPE_H="freetype.h";USE_GL;USE_SDL;CLUA_BINDINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
++      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_CRT_SECURE_NO_WARNINGS;_USE_MATH_DEFINES;_ALLOW_KEYWORD_MACROS;WIZARD;USE_TILE;USE_TILE_LOCAL;PROPORTIONAL_FONT="DejaVuSans.ttf";MONOSPACED_FONT="DejaVuSansMono.ttf";USE_FT;FT_FREETYPE_H="freetype.h";USE_GL;USE_SDL;CLUA_BINDINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+       <PrecompiledHeader>Use</PrecompiledHeader>
+       <PrecompiledHeaderFile>AppHdr.h</PrecompiledHeaderFile>
+       <WarningLevel>Level3</WarningLevel>
+@@ -197,7 +198,7 @@ python.exe util/gen-all.py</Command>
+       <DisableSpecificWarnings>4138</DisableSpecificWarnings>
+     </ClCompile>
+     <Link>
+-      <AdditionalDependencies>SDL2.lib;SDL2_image.lib;libpng.lib;lua.lib;pcre.lib;sqlite.lib;zlib.lib;msvcrt.lib;vcruntime.lib;ucrt.lib;%(AdditionalDependencies)</AdditionalDependencies>
++      <AdditionalDependencies>SDL2.lib;SDL2_image.lib;libpng.lib;lua.lib;pcre.lib;sqlite.lib;zlib.lib;%(AdditionalDependencies)</AdditionalDependencies>
+       <GenerateDebugInformation>true</GenerateDebugInformation>
+       <SubSystem>Windows</SubSystem>
+       <OptimizeReferences>true</OptimizeReferences>
+@@ -209,7 +210,7 @@ python.exe util/gen-all.py</Command>
+   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release Console|Win32'">
+     <ClCompile>
+       <AdditionalIncludeDirectories>./include;../sdl2;.;..;../contrib/lua/src;../contrib/sqlite;../contrib/pcre;../rltiles;../contrib/sdl2/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+-      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_CRT_SECURE_NO_WARNINGS;_USE_MATH_DEFINES;_ALLOW_KEYWORD_MACROS;WIZARD;PROPORTIONAL_FONT="..\\..\\contrib\\fonts\\DejaVuSans.ttf";MONOSPACED_FONT="..\\..\\contrib\\fonts\\DejaVuSansMono.ttf";FT_FREETYPE_H="freetype.h";USE_GL;CLUA_BINDINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
++      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_CRT_SECURE_NO_WARNINGS;_USE_MATH_DEFINES;_ALLOW_KEYWORD_MACROS;WIZARD;PROPORTIONAL_FONT="DejaVuSans.ttf";MONOSPACED_FONT="DejaVuSansMono.ttf";FT_FREETYPE_H="freetype.h";USE_GL;CLUA_BINDINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+       <PrecompiledHeader>Use</PrecompiledHeader>
+       <PrecompiledHeaderFile>AppHdr.h</PrecompiledHeaderFile>
+       <WarningLevel>Level3</WarningLevel>
+@@ -222,7 +223,7 @@ python.exe util/gen-all.py</Command>
+       <DisableSpecificWarnings>4138</DisableSpecificWarnings>
+     </ClCompile>
+     <Link>
+-      <AdditionalDependencies>SDL2.lib;SDL2_image.lib;libpng.lib;lua.lib;pcre.lib;sqlite.lib;zlib.lib;msvcrt.lib;vcruntime.lib;ucrt.lib;%(AdditionalDependencies)</AdditionalDependencies>
++      <AdditionalDependencies>SDL2.lib;SDL2_image.lib;libpng.lib;lua.lib;pcre.lib;sqlite.lib;zlib.lib;%(AdditionalDependencies)</AdditionalDependencies>
+       <GenerateDebugInformation>true</GenerateDebugInformation>
+       <SubSystem>Console</SubSystem>
+       <OptimizeReferences>true</OptimizeReferences>
+@@ -237,7 +238,7 @@ python.exe util/gen-all.py</Command>
+     </Midl>
+     <ClCompile>
+       <AdditionalIncludeDirectories>./include;.;..;../contrib/lua/src;../contrib/sqlite;../contrib/pcre;../rltiles;../contrib/sdl2/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+-      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_CRT_SECURE_NO_WARNINGS;_USE_MATH_DEFINES;_ALLOW_KEYWORD_MACROS;WIZARD;USE_TILE;USE_TILE_LOCAL;PROPORTIONAL_FONT="..\\..\\contrib\\fonts\\DejaVuSans.ttf";MONOSPACED_FONT="..\\..\\contrib\\fonts\\DejaVuSansMono.ttf";USE_FT;FT_FREETYPE_H="freetype.h";USE_GL;USE_SDL;CLUA_BINDINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
++      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_CRT_SECURE_NO_WARNINGS;_USE_MATH_DEFINES;_ALLOW_KEYWORD_MACROS;WIZARD;USE_TILE;USE_TILE_LOCAL;PROPORTIONAL_FONT="DejaVuSans.ttf";MONOSPACED_FONT="DejaVuSansMono.ttf";USE_FT;FT_FREETYPE_H="freetype.h";USE_GL;USE_SDL;CLUA_BINDINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+       <PrecompiledHeader>Use</PrecompiledHeader>
+       <PrecompiledHeaderFile>AppHdr.h</PrecompiledHeaderFile>
+       <WarningLevel>Level3</WarningLevel>
+@@ -249,7 +250,7 @@ python.exe util/gen-all.py</Command>
+       <DisableSpecificWarnings>4138</DisableSpecificWarnings>
+     </ClCompile>
+     <Link>
+-      <AdditionalDependencies>SDL2.lib;SDL2_image.lib;libpng.lib;lua.lib;pcre.lib;sqlite.lib;zlib.lib;msvcrt.lib;vcruntime.lib;ucrt.lib;%(AdditionalDependencies)</AdditionalDependencies>
++      <AdditionalDependencies>SDL2.lib;SDL2_image.lib;libpng.lib;lua.lib;pcre.lib;sqlite.lib;zlib.lib;%(AdditionalDependencies)</AdditionalDependencies>
+       <GenerateDebugInformation>true</GenerateDebugInformation>
+       <SubSystem>Windows</SubSystem>
+       <OptimizeReferences>true</OptimizeReferences>
+@@ -264,7 +265,7 @@ python.exe util/gen-all.py</Command>
+     </Midl>
+     <ClCompile>
+       <AdditionalIncludeDirectories>./include;.;..;../contrib/lua/src;../contrib/sqlite;../contrib/pcre;../rltiles;../contrib/sdl2/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+-      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_CRT_SECURE_NO_WARNINGS;_USE_MATH_DEFINES;_ALLOW_KEYWORD_MACROS;WIZARD;PROPORTIONAL_FONT="..\\..\\contrib\\fonts\\DejaVuSans.ttf";MONOSPACED_FONT="..\\..\\contrib\\fonts\\DejaVuSansMono.ttf";FT_FREETYPE_H="freetype.h";USE_GL;CLUA_BINDINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
++      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_CRT_SECURE_NO_WARNINGS;_USE_MATH_DEFINES;_ALLOW_KEYWORD_MACROS;WIZARD;PROPORTIONAL_FONT="DejaVuSans.ttf";MONOSPACED_FONT="DejaVuSansMono.ttf";FT_FREETYPE_H="freetype.h";USE_GL;CLUA_BINDINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+       <PrecompiledHeader>Use</PrecompiledHeader>
+       <PrecompiledHeaderFile>AppHdr.h</PrecompiledHeaderFile>
+       <WarningLevel>Level3</WarningLevel>
+@@ -276,7 +277,7 @@ python.exe util/gen-all.py</Command>
+       <DisableSpecificWarnings>4138</DisableSpecificWarnings>
+     </ClCompile>
+     <Link>
+-      <AdditionalDependencies>SDL2.lib;SDL2_image.lib;libpng.lib;lua.lib;pcre.lib;sqlite.lib;zlib.lib;msvcrt.lib;vcruntime.lib;ucrt.lib;%(AdditionalDependencies)</AdditionalDependencies>
++      <AdditionalDependencies>SDL2.lib;SDL2_image.lib;libpng.lib;lua.lib;pcre.lib;sqlite.lib;zlib.lib;%(AdditionalDependencies)</AdditionalDependencies>
+       <GenerateDebugInformation>true</GenerateDebugInformation>
+       <SubSystem>Console</SubSystem>
+       <OptimizeReferences>true</OptimizeReferences>
+@@ -421,6 +422,7 @@ python.exe util/gen-all.py</Command>
+     <ClCompile Include="..\l-view.cc" />
+     <ClCompile Include="..\l-you.cc" />
+     <ClCompile Include="..\lev-pand.cc" />
++    <ClCompile Include="..\localise.cc" />
+     <ClCompile Include="..\lookup-help.cc" />
+     <ClCompile Include="..\maybe-bool.cc" />
+     <ClCompile Include="..\melee-attack.cc" />
+@@ -805,6 +807,7 @@ python.exe util/gen-all.py</Command>
+     <ClInclude Include="..\libutil.h" />
+     <ClInclude Include="..\libw32c.h" />
+     <ClInclude Include="..\loading-screen.h" />
++    <ClInclude Include="..\localise.h" />
+     <ClInclude Include="..\lookup-help.h" />
+     <ClInclude Include="..\los-def.h" />
+     <ClInclude Include="..\los-type.h" />
+diff --git a/crawl-ref/source/MSVC/tilegen.vcxproj b/crawl-ref/source/MSVC/tilegen.vcxproj
+index 3cf6956..b4107e6 100644
+--- a/crawl-ref/source/MSVC/tilegen.vcxproj
++++ b/crawl-ref/source/MSVC/tilegen.vcxproj
+@@ -1,4 +1,5 @@
+ ﻿<?xml version="1.0" encoding="utf-8"?>
++<!-- Changed for the unofficial Ukrainian version uk1, December 2026; see README-UK.md. -->
+ <Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+   <ItemGroup Label="ProjectConfigurations">
+     <ProjectConfiguration Include="Debug|Win32">
+@@ -170,7 +171,7 @@
+       <MinimalRebuild>false</MinimalRebuild>
+     </ClCompile>
+     <Link>
+-      <AdditionalDependencies>SDL2.lib;SDL2_image.lib;libpng.lib;ucrt.lib;vcruntime.lib;msvcrt.lib;%(AdditionalDependencies)</AdditionalDependencies>
++      <AdditionalDependencies>SDL2.lib;SDL2_image.lib;libpng.lib;%(AdditionalDependencies)</AdditionalDependencies>
+       <GenerateDebugInformation>true</GenerateDebugInformation>
+       <SubSystem>Console</SubSystem>
+       <OptimizeReferences>true</OptimizeReferences>
+@@ -202,7 +203,7 @@
+       <MinimalRebuild>false</MinimalRebuild>
+     </ClCompile>
+     <Link>
+-      <AdditionalDependencies>SDL2.lib;SDL2_image.lib;libpng.lib;ucrt.lib;vcruntime.lib;msvcrt.lib;%(AdditionalDependencies)</AdditionalDependencies>
++      <AdditionalDependencies>SDL2.lib;SDL2_image.lib;libpng.lib;%(AdditionalDependencies)</AdditionalDependencies>
+       <GenerateDebugInformation>true</GenerateDebugInformation>
+       <SubSystem>Console</SubSystem>
+       <OptimizeReferences>true</OptimizeReferences>
+diff --git a/crawl-ref/source/Makefile.obj b/crawl-ref/source/Makefile.obj
+index 3ff0cae..4e697fd 100644
+--- a/crawl-ref/source/Makefile.obj
++++ b/crawl-ref/source/Makefile.obj
+@@ -1,3 +1,4 @@
++# Changed for the unofficial Ukrainian version uk1, December 2026; see README-UK.md.
+ OBJECTS = \
+ ability.o \
+ abyss.o \
+@@ -126,6 +127,7 @@ lang-fake.o \
+ lev-pand.o \
+ libutil.o \
+ loading-screen.o \
++localise.o \
+ lookup-help.o \
+ los.o \
+ los-def.o \
+diff --git a/crawl-ref/source/chardump.cc b/crawl-ref/source/chardump.cc
+index a491f72..6a97cb7 100644
+--- a/crawl-ref/source/chardump.cc
++++ b/crawl-ref/source/chardump.cc
+@@ -1,3 +1,4 @@
++// Changed for the unofficial Ukrainian version uk1, December 2026; see README-UK.md.
+ /**
+  * @file
+  * @brief Dumps character info out to the morgue file.
+@@ -37,6 +38,7 @@
+ #include "items.h"
+ #include "kills.h"
+ #include "libutil.h"
++#include "localise.h"
+ #include "melee-attack.h"
+ #include "message.h"
+ #include "mutation.h"
+@@ -162,6 +164,14 @@ static dump_section_handler dump_handlers[] =
+     { nullptr,          _sdump_lua           }
+ };
+ 
++/// A word of the tables of the dump; short names of their own come first.
++static string _loc_word(const string &word)
++{
++    const string key = "dump: " + word;
++    const string result = loc(key);
++    return result == key ? loc(word) : result;
++}
++
+ static void dump_section(dump_params &par)
+ {
+     for (int i = 0; ; ++i)
+@@ -169,7 +179,18 @@ static void dump_section(dump_params &par)
+         if (!dump_handlers[i].name || par.section == dump_handlers[i].name)
+         {
+             if (dump_handlers[i].handler)
++            {
++                const size_t start = par.text.size();
+                 (*dump_handlers[i].handler)(par);
++                // Translate what this section has added; pictures of the map
++                // stay as they are.
++                if (loc_active() && par.section != "screenshot"
++                    && par.section != "screenshots")
++                {
++                    par.text = par.text.substr(0, start)
++                               + loc_dump(par.text.substr(start));
++                }
++            }
+             break;
+         }
+     }
+@@ -796,7 +817,7 @@ static void _sdump_screenshots(dump_params &par)
+     if (note_list.empty())
+         return;
+ 
+-    text += "Illustrated notes\n\n";
++    text += loc_dump("Illustrated notes\n\n");
+ 
+     for (const Note &note : note_list)
+     {
+@@ -805,8 +826,8 @@ static void _sdump_screenshots(dump_params &par)
+ 
+         text += note.screen;
+         text += "\n";
+-        text += make_stringf("Turn %d on ", note.turn);
+-        text += note.place.describe() + ": ";
++        text += loc_dump(make_stringf("Turn %d on ", note.turn)
++                         + note.place.describe() + ": ");
+         text += note.name;
+         text += "\n\n";
+     }
+@@ -827,7 +848,7 @@ static void _sdump_notes(dump_params &par)
+             continue;
+ 
+         string prefix = note.describe(true, true, false);
+-        string suffix = note.describe(false, false, true);
++        string suffix = loc_note(note.describe(false, false, true));
+         if (suffix.empty())
+             continue;
+         int spaceleft = 80 - prefix.length() - 1; // Use 100 cols
+@@ -1015,7 +1036,7 @@ static string spell_type_shortname(spschool spell_class, bool slash)
+     if (slash)
+         ret = "/";
+ 
+-    ret += spelltype_short_name(spell_class);
++    ret += _loc_word(spelltype_short_name(spell_class));
+ 
+     return ret;
+ }
+@@ -1075,7 +1096,7 @@ static void _sdump_spells(dump_params &par)
+ 
+                 spell_line += letter;
+                 spell_line += " - ";
+-                spell_line += spell_title(spell);
++                spell_line += loc(spell_title(spell));
+ 
+                 spell_line = chop_string(spell_line, 24);
+                 spell_line += "  ";
+@@ -1098,7 +1119,7 @@ static void _sdump_spells(dump_params &par)
+                 spell_line = chop_string(spell_line, 52);
+ 
+                 const string spell_damage = spell_damage_string(spell);
+-                spell_line += spell_damage.length() ? spell_damage : "N/A";
++                spell_line += spell_damage.length() ? spell_damage : _loc_word("N/A");
+ 
+                 spell_line = chop_string(spell_line, 62);
+ 
+@@ -1136,7 +1157,7 @@ static void _sdump_spells(dump_params &par)
+             string spell_line;
+ 
+             spell_line += ' ';
+-            spell_line += spell_title(spell);
++            spell_line += loc(spell_title(spell));
+ 
+             spell_line = chop_string(spell_line, 24);
+             spell_line += "  ";
+@@ -1157,19 +1178,19 @@ static void _sdump_spells(dump_params &par)
+             if (memorisable)
+                 spell_line += spell_power_string(spell);
+             else
+-                spell_line += "Unusable";
++                spell_line += _loc_word("Unusable");
+ 
+             spell_line = chop_string(spell_line, 52);
+ 
+             const string spell_damage = spell_damage_string(spell);
+-            spell_line += spell_damage.length() ? spell_damage : "N/A";
++            spell_line += spell_damage.length() ? spell_damage : _loc_word("N/A");
+ 
+             spell_line = chop_string(spell_line, 62);
+ 
+             if (memorisable)
+                 spell_line += failure_rate_to_string(raw_spell_fail(spell));
+             else
+-                spell_line += "N/A";
++                spell_line += _loc_word("N/A");
+ 
+             spell_line = chop_string(spell_line, 74);
+ 
+@@ -1628,10 +1649,11 @@ static void _sdump_action_counts(dump_params &par)
+     if (max_lt)
+         max_lt++;
+ 
+-    par.text += make_stringf("%-26s", "Action");
++    const int name_width = loc_active() ? 26 : 17;
++    par.text += chop_string(_loc_word("Action"), 9 + name_width);
+     for (int lt = 0; lt < max_lt; lt++)
+         par.text += make_stringf(" | %2d-%2d", lt * 3 + 1, lt * 3 + 3);
+-    par.text += " || total\n" + string(27, '-');
++    par.text += " || " + _loc_word("total") + "\n" + string(10 + name_width, '-');
+     for (int lt = 0; lt < max_lt; lt++)
+         par.text += "+-------";
+     par.text += "++-------\n";
+@@ -1660,11 +1682,11 @@ static void _sdump_action_counts(dump_params &par)
+             if (ac == action_vec.begin())
+             {
+                 const string act = _describe_action(caction_type(cact));
+-                par.text += make_stringf("%7.7s: ", act.c_str());
++                par.text += padded_str(chop_string(_loc_word(act), 7, false), 7, true) + ": ";
+             }
+             else
+                 par.text.append(9, ' ');
+-            par.text += chop_string(_describe_action_subtype(caction_type(cact), ac->first), 17);
++            par.text += chop_string(_loc_word(_describe_action_subtype(caction_type(cact), ac->first)), name_width);
+             for (int lt = 0; lt < max_lt; lt++)
+             {
+                 int ltotal = 0;
+@@ -1718,18 +1740,20 @@ static void _sdump_skill_gains(dump_params &par)
+         }
+     }
+ 
+-    par.text += "Skill      XL: |";
++    const int name_width = loc_active() ? 18 : 14;
++    par.text += chop_string(_loc_word("Skill"), name_width - 3)
++                + _loc_word("XL: ") + "|";
+     for (xl = 1; xl <= max_xl; xl++)
+         par.text += make_stringf(" %2d", xl);
+     par.text += " |\n";
+-    par.text += "---------------+";
++    par.text += string(name_width + 1, '-') + "+";
+     for (xl = 1; xl <= max_xl; xl++)
+         par.text += "---";
+     par.text += "-+-----\n";
+ 
+     for (skill_type skill : skill_order)
+     {
+-        par.text += make_stringf("%-14s |", skill_name(skill));
++        par.text += chop_string(loc(skill_name(skill)), name_width) + " |";
+         const XlToSkillLevelMap &gains = skill_gains[skill];
+         for (xl = 1; xl <= max_xl; xl++)
+         {
+@@ -1795,10 +1819,10 @@ static void _sdump_xp_by_form(dump_params &par)
+     }
+ 
+     // Print table header
+-    par.text += "Form     XL: |";
++    par.text += chop_string(_loc_word("Form"), 9) + _loc_word("XL: ") + "|";
+     for (int xl = 1; xl <= max_xl + 1; xl++)
+         par.text += make_stringf("%3d", xl);
+-    par.text += " | XLs as\n";
++    par.text += " | " + _loc_word("XLs as") + "\n";
+     par.text += "-------------+";
+     for (int xl = 1; xl <= max_xl + 1; xl++)
+         par.text += "---";
+@@ -1813,7 +1837,7 @@ static void _sdump_xp_by_form(dump_params &par)
+         const char* name = form > 0 ? get_form(static_cast<transformation>(form))->short_name.c_str()
+                                     : "None";
+ 
+-        par.text += make_stringf("%-12s |", name);
++        par.text += chop_string(_loc_word(name), 12) + " |";
+ 
+         // We define an XL spent 'as' a form as one in which 95% or more of that
+         // level's XP was gained in that form. This is slightly arbitrary, and
+@@ -2000,7 +2024,11 @@ static bool _write_dump(const string &fname, const dump_params &par, bool quiet)
+ 
+     if (handle != nullptr)
+     {
+-        fputs(OUTS(par.text), handle);
++        // The system's code page may lack letters of the translation.
++        if (loc_active())
++            fputs(("\xEF\xBB\xBF" + par.text).c_str(), handle);
++        else
++            fputs(OUTS(par.text), handle);
+         fclose(handle);
+         succeeded = true;
+         if (!quiet)
+@@ -2030,13 +2058,13 @@ void display_notes()
+     scr.set_more();
+     const string tag = "notes";
+     scr.set_tag(tag);
+-    _add_text(scr, tag, "Turn   | Place    | Note\n");
++    _add_text(scr, tag, loc_dump("Turn   | Place    | Note\n"));
+     for (const Note &note : note_list)
+     {
+         if (note.hidden())
+             continue;
+         string prefix = note.describe(true, true, false);
+-        string suffix = note.describe(false, false, true);
++        string suffix = loc_note(note.describe(false, false, true));
+         if (suffix.empty())
+             continue;
+         int spaceleft = 80 - prefix.length() - 1; // Use 100 cols
+diff --git a/crawl-ref/source/cio.cc b/crawl-ref/source/cio.cc
+index fcd5c1c..3261e85 100644
+--- a/crawl-ref/source/cio.cc
++++ b/crawl-ref/source/cio.cc
+@@ -1,3 +1,4 @@
++// Changed for the unofficial Ukrainian version uk1, December 2026; see README-UK.md.
+ /**
+  * @file
+  * @brief Platform-independent console IO functions.
+@@ -290,7 +291,7 @@ static void wrapcprint_skipping(int skiplines, int wrapcol, const string &buf)
+                     cprintf("%s", line.c_str());
+ 
+                 linebreak = skiplines == 0
+-                            && line.length() >= static_cast<unsigned int>(avail);
++                            && strwidth(line) >= avail;
+             }
+         }
+         else
+diff --git a/crawl-ref/source/command.cc b/crawl-ref/source/command.cc
+index c4d8dad..0fd4c7f 100644
+--- a/crawl-ref/source/command.cc
++++ b/crawl-ref/source/command.cc
+@@ -1,3 +1,4 @@
++// Changed for the unofficial Ukrainian version uk1, December 2026; see README-UK.md.
+ /**
+  * @file
+  * @brief Misc commands.
+@@ -25,6 +26,7 @@
+ #include "item-prop.h"
+ #include "items.h"
+ #include "libutil.h"
++#include "localise.h"
+ #include "lookup-help.h"
+ #include "macro.h"
+ #include "message.h"
+@@ -1337,6 +1339,13 @@ static int _get_help_section(int section, formatted_string &header_out, formatte
+             bool next_is_hotkey = false;
+             char buf[200];
+             string fname = canonicalise_file_separator(help_files[i].name);
++            // A translated document stands next to the English one.
++            if (loc_active())
++            {
++                const string local = replace_all(fname, ".txt", "_uk.txt");
++                if (!datafile_path(local, false).empty())
++                    fname = local;
++            }
+             FILE* fp = fopen_u(datafile_path(fname, false).c_str(), "r");
+             ASSERTM(fp, "Failed to open '%s'!", fname.c_str());
+             while (fgets(buf, sizeof buf, fp))
+@@ -1428,6 +1437,8 @@ private:
+                 {
+                     contents = help_text;
+                     m_contents_dirty = true;
++                    // Whole documents have translations of their own.
++                    set_translate(page == '?' || page == CK_HOME);
+                     prev_page = page;
+                 }
+                 scroll = scroll ? (scroll-2)*line_height : 0;
+diff --git a/crawl-ref/source/describe-god.cc b/crawl-ref/source/describe-god.cc
+index db7cbbe..257e23c 100644
+--- a/crawl-ref/source/describe-god.cc
++++ b/crawl-ref/source/describe-god.cc
+@@ -1,3 +1,4 @@
++// Changed for the unofficial Ukrainian version uk1, December 2026; see README-UK.md.
+ /**
+  * @file
+  * @brief Functions used to print information about gods.
+@@ -26,6 +27,7 @@
+ #include "items.h"
+ #include "item-name.h"
+ #include "libutil.h"
++#include "localise.h"
+ #include "menu.h"
+ #include "message.h"
+ #include "religion.h"
+@@ -719,11 +721,11 @@ static formatted_string _describe_god_powers(god_type which_god)
+     int piety = you_worship(which_god) ? you.piety() : 0;
+ 
+     desc.textcolour(LIGHTGREY);
+-    const char *header = "Granted powers:";
+-    const char *cost   = "(Cost)";
+-    desc.cprintf("\n\n%s%*s%s\n", header,
++    const string header = loc("Granted powers:");
++    const string cost   = loc("(Cost)");
++    desc.cprintf("\n\n%s%*s%s\n", header.c_str(),
+             80 - strwidth(header) - strwidth(cost),
+-            "", cost);
++            "", cost.c_str());
+ 
+     bool have_any = false;
+ 
+@@ -964,22 +966,33 @@ static formatted_string _describe_god_powers(god_type which_god)
+         string buf = power.general;
+ 
+         // Skip listing powers with no description (they are intended to be hidden)
++        // A power without a text of its own; the ones listed above still count.
+         if (buf.length() == 0)
+-        {
+-            have_any = false;
+             continue;
+-        }
+ 
+         if (!isupper(buf[0])) // Complete sentence given?
+             buf = "You can " + buf + ".";
+-        const int desc_len = buf.size();
+ 
+         string abil_cost = "(" + make_cost_description(power.abil) + ")";
+         if (abil_cost == "(None)")
+             abil_cost = "";
+ 
+-        desc.cprintf("%s%*s%s\n", buf.c_str(), 80 - desc_len - (int)abil_cost.size(),
+-                "", abil_cost.c_str());
++        // Translated here, so that the costs stay aligned to the right.
++        buf = loc(buf);
++        if (!abil_cost.empty())
++            abil_cost = loc(abil_cost);
++        const int space = 80 - strwidth(buf) - strwidth(abil_cost);
++        if (space < 1 && !abil_cost.empty())
++        {
++            desc.cprintf("%s\n%*s%s\n", buf.c_str(),
++                         max(0, 80 - strwidth(abil_cost)), "",
++                         abil_cost.c_str());
++        }
++        else
++        {
++            desc.cprintf("%s%*s%s\n", buf.c_str(), max(0, space), "",
++                         abil_cost.c_str());
++        }
+     }
+ 
+     if (!have_any)
+@@ -1015,7 +1028,10 @@ static formatted_string _god_overview_description(god_type which_god)
+         desc.textcolour(god_colour(which_god));
+ 
+         string title = god_title(which_god, you.species, you.raw_piety);
+-        desc.cprintf("%s", title.c_str());
++        // Titles are looked up on their own, as for the status panel.
++        const string found = loc("title: " + title);
++        desc.cprintf("%s", starts_with(found, "title: ") ? title.c_str()
++                                                         : found.c_str());
+     }
+ 
+     // mv: Now let's print favour as Brent suggested.
+@@ -1226,16 +1242,17 @@ bool describe_god_with_join(god_type which_god)
+     {
+         Text* label = static_cast<Text*>(child.get());
+         formatted_string text = label->get_text();
+-        text += formatted_string::parse_string("  [<w>J</w>/<w>Enter</w>]: "
+-                                               "join");
++        text += formatted_string::parse_string("  [<w>J</w>/<w>Enter</w>]: ");
+ 
+         // We assume that a player who has enough gold such that
+         // the join fee plus accumulated gold overflows knows what this menu
+         // does.
+-        if (text.width() + service_fee.length() + 9 <= MIN_COLS)
+-            text += " religion";
++        if (text.width() + 4 + service_fee.length() + 9 <= MIN_COLS)
++            text += loc("join religion");
++        else
++            text += loc("join");
+         if (!service_fee.empty())
+-            text += service_fee;
++            text += loc(service_fee);
+         label->set_text(text);
+     }
+ 
+diff --git a/crawl-ref/source/describe.cc b/crawl-ref/source/describe.cc
+index 99cf309..eba0424 100644
+--- a/crawl-ref/source/describe.cc
++++ b/crawl-ref/source/describe.cc
+@@ -1,3 +1,4 @@
++// Changed for the unofficial Ukrainian version uk1, December 2026; see README-UK.md.
+ /**
+  * @file
+  * @brief Functions used to print information about various game objects.
+@@ -52,6 +53,7 @@
+ #include "jobs.h"
+ #include "lang-fake.h"
+ #include "libutil.h"
++#include "localise.h"
+ #include "macro.h"
+ #include "melee-attack.h" // describe_to_hit
+ #include "message.h"
+@@ -103,6 +105,7 @@
+ 
+ using namespace ui;
+ 
++static void _localise_pair(string &label, string &value);
+ static command_type _get_action(int key, vector<command_type> actions);
+ static void _print_bar(int value, int scale, const string &name,
+                        ostringstream &result, int base_value = INT_MAX);
+@@ -4629,52 +4632,59 @@ static string _player_spell_stats(const spell_type spell)
+     int padding = (acc != -1 || !defence_string.empty()) ? 8
+                    : damage_string.size() ? 6 : 5;
+     padding = max(padding, static_cast<int>(effect.first.size()));
+-    description += make_stringf("\n\n%*s: ", padding, "Power");
+-    description += spell_power_string(spell);
+ 
+-    if (!effect.first.empty())
++    // "   Label: value", aligned by the colons (in any language)
++    vector<pair<string, string>> rows;
++    auto add_row = [&](string label, string value)
+     {
+-        description += make_stringf("\n%*s: %s", padding, effect.first.c_str(),
+-                                    effect.second.c_str());
++        _localise_pair(label, value);
++        rows.emplace_back(label, value);
++    };
++    add_row("Power", spell_power_string(spell));
+ 
++    if (!effect.first.empty())
++    {
++        string value = effect.second;
+         const string max_effect = spell_max_effect_string(spell);
+         if (!max_effect.empty())
+-            description += " (max power: " + max_effect + ")";
++            value += " (max power: " + max_effect + ")";
++        add_row(effect.first, value);
+     }
+     if (damage_string != "")
+     {
+-        description += make_stringf("\n%*s: ", padding, "Damage");
+-        description += damage_string;
+-
++        string value = damage_string;
+         const string max_dam = spell_max_damage_string(spell);
+         if (!max_dam.empty())
+-            description += " (max " + max_dam + ")";
++            value += " (max " + max_dam + ")";
++        add_row("Damage", value);
+     }
+     if (acc != -1)
+     {
+         ostringstream acc_str;
+         _print_bar(acc, 3, "", acc_str);
+-        description += make_stringf("\n%*s: %s", padding, "Accuracy",
+-                                                    acc_str.str().c_str());
++        add_row("Accuracy", acc_str.str());
+     }
+ 
+     const string range_str = spell_range_string(spell);
+     if (!range_str.empty())
+-    {
+-        description += make_stringf("\n%*s: %s", padding, "Range",
+-                                    range_str.c_str());
+-    }
+-    description += make_stringf("\n%*s: ", padding, "Noise");
+-    description += spell_noise_string(spell);
++        add_row("Range", range_str);
++    add_row("Noise", spell_noise_string(spell));
+     if (!defence_string.empty())
++        add_row("Defences", defence_string);
++    if (!resist_string.empty())
++        add_row("Resists", resist_string);
++
++    if (loc_active())
+     {
+-        description += make_stringf("\n%*s: %s", padding, "Defences",
+-                                    defence_string.c_str());
++        padding = 0;
++        for (const auto &row : rows)
++            padding = max(padding, strwidth(row.first));
+     }
+-    if (!resist_string.empty())
++    description += "\n";
++    for (const auto &row : rows)
+     {
+-        description += make_stringf("\n%*s: %s", padding, "Resists",
+-                                    resist_string.c_str());
++        description += "\n" + padded_str(row.first, padding, true) + ": "
++                       + row.second;
+     }
+     description += "\n";
+     return description;
+@@ -6214,6 +6224,31 @@ static void _attacks_table_row_throwing(const monster_info &mi,
+ static void _build_table_of_attacks(mon_attack_desc_info &di,
+                                     ostringstream &result)
+ {
++    // Translate the cells first, so that the columns fit the translation.
++    if (loc_active())
++    {
++        auto translate = [](vector<string> &cells, size_t &width,
++                            const string &header)
++        {
++            width = width ? strwidth(loc(header)) : 0;
++            for (string &cell : cells)
++            {
++                cell = loc(cell);
++                width = max(width, (size_t) strwidth(cell));
++            }
++        };
++        translate(di.attack_descriptions, di.attk_desc_width,
++                  di.plural ? "Attacks" : "Attack");
++        translate(di.damage_descriptions, di.damage_width, "Max Damage");
++        if (di.needs_range_desc)
++            translate(di.range_descriptions, di.range_width, "Range");
++        if (di.has_any_bonus)
++        {
++            translate(di.bonus_descriptions, di.bonus_width,
++                      di.flavour_without_dam ? "Bonus" : "After Damaging Hits");
++        }
++    }
++
+     // Hopefully enough width for every possibility
+     di.damage_width    = min(di.damage_width, (size_t) 31);
+     di.bonus_width     = min(di.bonus_width, 69 - di.damage_width - di.range_width);
+@@ -6228,15 +6263,15 @@ static void _build_table_of_attacks(mon_attack_desc_info &di,
+     // Note: columns are separated by (a minimum of) 2 spaces
+ 
+     // First, the table header
+-    result << padded_str(di.plural ? "Attacks" : "Attack",
++    result << padded_str(loc(di.plural ? "Attacks" : "Attack"),
+                          di.attk_desc_width + 2)
+-           << padded_str("Max Damage", di.damage_width + 2);
++           << padded_str(loc("Max Damage"), di.damage_width + 2);
+     if (di.needs_range_desc)
+-        result << padded_str("Range", di.range_width + 2);
++        result << padded_str(loc("Range"), di.range_width + 2);
+     if (di.has_any_bonus)
+     {
+-        result << padded_str(di.flavour_without_dam ? "Bonus"
+-                                                    : "After Damaging Hits",
++        result << padded_str(loc(di.flavour_without_dam ? "Bonus"
++                                                        : "After Damaging Hits"),
+                              di.bonus_width);
+     }
+     result << "\n";
+@@ -6739,6 +6774,19 @@ static string _monster_current_target_description(const monster_info &mi)
+     return result.str();
+ }
+ 
++/// Translate a label and its value together ("Size: Large").
++static void _localise_pair(string &label, string &value)
++{
++    if (!loc_active() || label.empty())
++        return;
++    const string both = loc(label + ": " + value);
++    const size_t pos = both.find(": ");
++    if (pos == string::npos)
++        return;
++    label = both.substr(0, pos);
++    value = both.substr(pos + 2);
++}
++
+ struct TableCell
+ {
+     string   label;
+@@ -6772,6 +6820,7 @@ public:
+     {
+         if (fixed_column_num > 0 && (int)rows[rows.size() - 1].size() >= fixed_column_num)
+             AddRow();
++        _localise_pair(label, value);
+         rows[rows.size() - 1].push_back({label, value, colour});
+     }
+ 
+@@ -8176,6 +8225,23 @@ static void _desc_form_val(TablePrinter& pr, string label, int val)
+     pr.AddCell(label, make_stringf("%+d", val).c_str(), val < 0 ? RED : LIGHTGREY);
+ }
+ 
++/// A word of the table of form properties (short names of their own).
++static string _loc_form_word(const string &word)
++{
++    const string key = "form: " + word;
++    const string result = loc(key);
++    return result == key ? word : result;
++}
++
++/// The same for a list ("Gloves, Boots").
++static string _loc_form_words(const string &list)
++{
++    vector<string> words = split_string(", ", list);
++    for (string &word : words)
++        word = _loc_form_word(word);
++    return comma_separated_line(words.begin(), words.end(), ", ");
++}
++
+ static string _describe_talisman_form(transformation form_type)
+ {
+     const Form* form = get_form(form_type);
+@@ -8261,8 +8327,35 @@ static string _describe_talisman_form(transformation form_type)
+         _maybe_populate_form_table(items, bind(&Form::get_effect_chance, form, placeholders::_1), "Distill rate", skill, 0, true, false);
+     }
+ 
++    // Translate before measuring the columns.
++    if (loc_active())
++    {
++        for (string &cell : items[0])
++            cell = _loc_form_word(cell);
++        for (size_t i = 1; i < items.size(); ++i)
++            items[i][0] = _loc_form_word(items[i][0]);
++        items[1][3] = replace_all(items[1][3], ".", ",");
++    }
++
+     vector<int> column_width;
+ 
++    // The words of a translation are longer: move the columns closer together
++    // when they would not fit into the window.
++    int gap = 3;
++    if (loc_active())
++    {
++        int text = 0;
++        for (const vector<string> &column : items)
++        {
++            int widest = 0;
++            for (const string &cell : column)
++                widest = max(widest, formatted_string::parse_string(cell).width());
++            text += max(widest, 4);
++        }
++        while (gap > 1 && text + gap * (int)items.size() > 79)
++            --gap;
++    }
++
+     // Determine size of each column (by being slightly wider than the largest entry in it).
+     for (size_t i = 0; i < items.size(); ++i)
+     {
+@@ -8275,7 +8368,7 @@ static string _describe_talisman_form(transformation form_type)
+         }
+ 
+         // Enforce a minimum column size, but otherwise space just a little apart
+-        max_size = max(6, max_size + 3);
++        max_size = max(6, max_size + gap);
+ 
+         if (i > 0)
+             max_size += column_width[i - 1];
+@@ -8392,7 +8485,8 @@ static string _describe_talisman_form(transformation form_type)
+     // Melding info
+     string meld_desc = form->melding_description(true);
+     if (!meld_desc.empty())
+-        description << "\nMelds: " << meld_desc << "\n";
++        description << "\n" << _loc_form_word("Melds:") << " "
++                    << _loc_form_words(meld_desc) << "\n";
+ 
+     // Mutation suppression info
+     vector<string> changes;
+@@ -8409,8 +8503,9 @@ static string _describe_talisman_form(transformation form_type)
+ 
+     if (!changes.empty())
+     {
+-        description << "\nMutations Suppressed: "
+-                    << comma_separated_line(changes.begin(), changes.end(), ", ")
++        description << "\n" << _loc_form_word("Mutations Suppressed:") << " "
++                    << _loc_form_words(comma_separated_line(changes.begin(),
++                                                            changes.end(), ", "))
+                     << "\n";
+     }
+ 
+diff --git a/crawl-ref/source/end.cc b/crawl-ref/source/end.cc
+index 8109dfd..8891fab 100644
+--- a/crawl-ref/source/end.cc
++++ b/crawl-ref/source/end.cc
+@@ -1,3 +1,4 @@
++// Changed for the unofficial Ukrainian version uk1, December 2026; see README-UK.md.
+ /**
+  * @file
+  * @brief Handle cleanup during shutdown.
+@@ -25,6 +26,7 @@
+ #include "invent.h"
+ #include "item-prop.h"
+ #include "los.h"
++#include "localise.h"
+ #include "macro.h"
+ #include "message.h"
+ #include "misc.h"
+@@ -352,7 +354,7 @@ NORETURN void end_game(scorefile_entry &se)
+     tile->set_margin_for_sdl(0, 10, 0, 0);
+     title_hbox->add_child(std::move(tile));
+ #endif
+-    string goodbye_title = make_stringf("Goodbye, %s.", you.your_name.c_str());
++    string goodbye_title = loc_death(make_stringf("Goodbye, %s.", you.your_name.c_str()));
+     title_hbox->add_child(make_shared<Text>(goodbye_title));
+     title_hbox->set_cross_alignment(Widget::CENTER);
+     title_hbox->set_margin_for_sdl(0, 0, 20, 0);
+@@ -368,8 +370,8 @@ NORETURN void end_game(scorefile_entry &se)
+ 
+     goodbye_msg += hiscore;
+ 
+-    goodbye_msg += make_stringf("\nBest Crawlers - %s\n",
+-            crawl_state.game_type_name().c_str());
++    goodbye_msg += loc_death(make_stringf("\nBest Crawlers - %s\n",
++            crawl_state.game_type_name().c_str()));
+ 
+ #ifdef USE_TILE_LOCAL
+         const int line_height = in_headless_mode() ? 1 : tiles.get_crt_font()->char_height();
+@@ -399,7 +401,7 @@ NORETURN void end_game(scorefile_entry &se)
+     string morgue_dir = make_stringf("\nYou can find your morgue file in the \n'%s'\n directory.",
+ # endif
+             morgue_directory().c_str());
+-    vbox->add_child(make_shared<Text>(formatted_string::parse_string(morgue_dir)));
++    vbox->add_child(make_shared<Text>(formatted_string::parse_string(loc_death(morgue_dir))));
+ #endif
+ 
+     auto popup = make_shared<ui::Popup>(std::move(vbox));
+diff --git a/crawl-ref/source/hiscores.cc b/crawl-ref/source/hiscores.cc
+index 17122bb..349d7c0 100644
+--- a/crawl-ref/source/hiscores.cc
++++ b/crawl-ref/source/hiscores.cc
+@@ -1,3 +1,4 @@
++// Changed for the unofficial Ukrainian version uk1, December 2026; see README-UK.md.
+ /**
+  * @file
+  * @brief deal with reading and writing of highscore file
+@@ -41,6 +42,7 @@
+ #endif
+ #include "kills.h"
+ #include "libutil.h"
++#include "localise.h"
+ #include "menu.h"
+ #include "misc.h"
+ #include "mon-util.h"
+@@ -59,6 +61,7 @@
+ #ifdef USE_TILE_LOCAL
+  #include "tilereg-crt.h"
+ #endif
++#include "unicode.h"
+ #include "unwind.h"
+ #include "version.h"
+ #include "outer-menu.h"
+@@ -351,12 +354,22 @@ static void _show_morgue(scorefile_entry& se)
+     if (!morgue) // TODO: add an error message
+         return;
+ 
+-    char buf[200];
++    char buf[1000];
+     string morgue_text = "";
++    bool first_line = true, is_utf8 = false;
+ 
+     while (fgets(buf, sizeof buf, morgue) != nullptr)
+     {
+         string line = string(buf);
++        // A translated dump is marked as UTF-8; others use the code page.
++        if (first_line && starts_with(line, "\xEF\xBB\xBF"))
++        {
++            is_utf8 = true;
++            line.erase(0, 3);
++        }
++        first_line = false;
++        if (!is_utf8)
++            line = mb_to_utf8(line);
+         size_t newline_pos = line.find_last_of('\n');
+         if (newline_pos != string::npos)
+             line.erase(newline_pos);
+@@ -555,7 +568,7 @@ static const char *_range_type_verb(const char *const aux)
+ 
+ string hiscores_format_single(const scorefile_entry &se)
+ {
+-    return se.hiscore_line(scorefile_entry::DDV_ONELINE);
++    return loc_death(se.hiscore_line(scorefile_entry::DDV_ONELINE));
+ }
+ 
+ static bool _hiscore_same_day(time_t t1, time_t t2)
+@@ -588,8 +601,8 @@ static string _hiscore_newline_string()
+ 
+ string hiscores_format_single_long(const scorefile_entry &se, bool verbose)
+ {
+-    return se.hiscore_line(verbose ? scorefile_entry::DDV_VERBOSE
+-                                   : scorefile_entry::DDV_NORMAL);
++    return loc_death(se.hiscore_line(verbose ? scorefile_entry::DDV_VERBOSE
++                                             : scorefile_entry::DDV_NORMAL));
+ }
+ 
+ // --------------------------------------------------------------------------
+diff --git a/crawl-ref/source/initfile.cc b/crawl-ref/source/initfile.cc
+index 8db9845..b1db416 100644
+--- a/crawl-ref/source/initfile.cc
++++ b/crawl-ref/source/initfile.cc
+@@ -1,3 +1,4 @@
++// Changed for the unofficial Ukrainian version uk1, December 2026; see README-UK.md.
+ /**
+  * @file
+  * @brief Simple reading of an init file and system variables
+@@ -120,6 +121,11 @@ game_options &get_default_options()
+     return default_options;
+ }
+ 
++// This Ukrainian build keeps its saves apart from those of an official one.
++#if defined(TARGET_OS_WINDOWS) && !defined(SAVE_DIR_PATH)
++# define SAVE_DIR_PATH "~/crawl-ua"
++#endif
++
+ static string _get_save_path(string subdir);
+ static bool _set_crawl_dir(const string &d);
+ static string _resolve_dir(string path, string suffix);
+@@ -338,7 +344,7 @@ const vector<GameOption*> game_options::build_options_list()
+             game.allowed_weapons, {"weapon"}, {}, true,
+             [this]() { game.allowed_combos.clear(); }
+             ),
+-        new StringGameOption(language_option, {"language"}, "", true,
++        new StringGameOption(language_option, {"language"}, "uk", true,
+             [this]()
+             {
+                 if (!set_lang(language_option.c_str()))
+@@ -4514,6 +4520,7 @@ static const vector<language_def> get_lang_data()
+         { lang_t::PT, "pt", { "portuguese", "português", "portugues" } },
+         { lang_t::RU, "ru", { "russian", "русский", "русскии" } },
+         { lang_t::SV, "sv", { "swedish", "svenska" } },
++        { lang_t::UK, "uk", { "ukrainian", "українська" } },
+         { lang_t::ZH, "zh", { "chinese", "中国的", "中國的" } },
+     };
+     return lang_data;
+diff --git a/crawl-ref/source/lang-t.h b/crawl-ref/source/lang-t.h
+index 1c060f4..77f1d3c 100644
+--- a/crawl-ref/source/lang-t.h
++++ b/crawl-ref/source/lang-t.h
+@@ -1,3 +1,4 @@
++// Changed for the unofficial Ukrainian version uk1, December 2026; see README-UK.md.
+ #pragma once
+ 
+ enum class lang_t
+@@ -7,5 +8,5 @@ enum class lang_t
+     EL, ES, FI, FR,
+     HU, IT, JA, KO,
+     LT, LV, NL, PL,
+-    PT, RU, SV, ZH,
++    PT, RU, SV, UK, ZH,
+ };
+diff --git a/crawl-ref/source/menu.cc b/crawl-ref/source/menu.cc
+index f45e94f..db9f442 100644
+--- a/crawl-ref/source/menu.cc
++++ b/crawl-ref/source/menu.cc
+@@ -1,3 +1,4 @@
++// Changed for the unofficial Ukrainian version uk1, December 2026; see README-UK.md.
+ /**
+  * @file
+  * @brief Menus and associated malarkey.
+@@ -19,6 +20,7 @@
+ #include "hints.h"
+ #include "invent.h"
+ #include "libutil.h"
++#include "localise.h"
+ #include "macro.h"
+ #include "message.h"
+ #ifdef USE_TILE
+@@ -355,7 +357,7 @@ void UIMenu::update_item(int index)
+     auto& entry = item_info[index];
+     entry.text.clear();
+     entry.text.textcolour(colour);
+-    entry.text += formatted_string::parse_string(text);
++    entry.text += loc(formatted_string::parse_string(text));
+     entry.heading = me->level == MEL_TITLE || me->level == MEL_SUBTITLE;
+ #ifdef USE_TILE_LOCAL
+     entry.tiles.clear();
+@@ -667,7 +669,7 @@ public:
+     void set_text_immediately(const formatted_string &fs)
+     {
+         m_text.clear();
+-        m_text += fs;
++        m_text += loc(fs);
+         _expose();
+         m_wrapped_size = Size(-1);
+         // XX this doesn't handle height changes. I think it's partly a
+@@ -1302,8 +1304,8 @@ formatted_string pad_more_with(formatted_string s,
+     // Needs to be done as a parsed formatted_string so that columns are
+     // counted correctly.
+     const auto lines = split_string("\n", s.tostring(), false, true);
+-    const int last_len = static_cast<int>(lines.back().size());
+-    const int pad_size = static_cast<int>(pad.tostring().size());
++    const int last_len = strwidth(lines.back());
++    const int pad_size = strwidth(pad.tostring());
+     if (last_len < (min_width - pad_size))
+     {
+         s += string(min_width - (last_len + pad_size), ' ');
+@@ -1334,9 +1336,10 @@ string pad_more_with(const string &s, const string &pad, int min_width)
+ {
+     // TODO is there a way of compensating for the tile width on the left margin
+     // of certain menus while adding a padded element?
++    // Translated before the width is measured, so that `pad` stays aligned.
+     return pad_more_with(
+-        formatted_string::parse_string(s),
+-        formatted_string::parse_string(pad),
++        loc(formatted_string::parse_string(s)),
++        loc(formatted_string::parse_string(pad)),
+         min_width).to_colour_string(LIGHTGRAY);
+ }
+ 
+@@ -3586,7 +3589,7 @@ void column_composer::add_formatted(int ncol,
+         newlines.emplace_back(formatted_string::parse_string("", colour));
+ 
+     for (const string &seg : segs)
+-        newlines.push_back(formatted_string::parse_string(seg, colour));
++        newlines.push_back(loc(formatted_string::parse_string(seg, colour)));
+ 
+     strip_blank_lines(newlines);
+ 
+diff --git a/crawl-ref/source/message.cc b/crawl-ref/source/message.cc
+index fbd2ff1..e9a5a3d 100644
+--- a/crawl-ref/source/message.cc
++++ b/crawl-ref/source/message.cc
+@@ -1,3 +1,4 @@
++// Changed for the unofficial Ukrainian version uk1, December 2026; see README-UK.md.
+ /**
+  * @file
+  * @brief Functions used to print messages.
+@@ -16,6 +17,7 @@
+ #include "hints.h"
+ #include "initfile.h"
+ #include "libutil.h"
++#include "localise.h"
+ #include "luaterp.h"
+ #include "macro.h"
+ #include "menu.h"
+@@ -725,10 +727,10 @@ public:
+                     more_str += "or click ";
+                 more_str += "to continue. You can later reread messages with "
+                             "Ctrl-P.";
+-                cprintf(more_str.c_str());
++                cprintf("%s", loc(more_str).c_str());
+             }
+             else
+-                cprintf("--more--");
++                cprintf("%s", loc("--more--").c_str());
+ 
+             readkey_more(user);
+         }
+@@ -1571,6 +1573,9 @@ static void _mpr(string text, msg_channel_type channel, int param, bool nojoin,
+     bool do_flash_screen = _check_flash_screen(text, channel);
+     bool join = !domore && !nojoin && _check_join(text, channel);
+ 
++    if (channel != MSGCH_ERROR && channel != MSGCH_DIAGNOSTICS)
++        text = loc_tagged(text);
++
+     // Must do this before converting to formatted string and back;
+     // that doesn't preserve close tags!
+ 
+@@ -1623,7 +1628,7 @@ static string _prompt;
+ void msgwin_prompt(string prompt)
+ {
+     msgwin_set_temporary(true);
+-    _prompt = show_prompt(prompt);
++    _prompt = show_prompt(loc_tagged(prompt));
+ }
+ 
+ void msgwin_reply(string reply)
+diff --git a/crawl-ref/source/newgame.cc b/crawl-ref/source/newgame.cc
+index 53868b7..6639b83 100644
+--- a/crawl-ref/source/newgame.cc
++++ b/crawl-ref/source/newgame.cc
+@@ -1,3 +1,4 @@
++// Changed for the unofficial Ukrainian version uk1, December 2026; see README-UK.md.
+ /**
+  * @file
+  * @brief Functions used when starting a new game.
+@@ -20,6 +21,7 @@
+ #include "job-groups.h"
+ #include "jobs.h"
+ #include "libutil.h"
++#include "localise.h"
+ #include "macro.h"
+ #include "maps.h"
+ #include "menu.h"
+@@ -960,7 +962,7 @@ static void _choose_seed(newgame_def& ng, newgame_def& choice,
+     popup->on_keydown_event([&](const KeyEvent& ev) {
+         const auto key = ev.key();
+         if (key == '?') // TODO: text box absorbs this still
+-            show_help('D', "Seeded play"); // TODO: scroll to section
++            show_help('D', loc("Seeded play")); // TODO: scroll to section
+ #ifdef USE_TILE_LOCAL
+         else if ((key == 'p' || key == 'P' || key == CONTROL('V')))
+         {
+@@ -1157,8 +1159,8 @@ public:
+         welcome.textcolour(BROWN);
+         welcome.cprintf("%s", _welcome(m_ng).c_str());
+         welcome.textcolour(YELLOW);
+-        welcome.cprintf(" Please select your ");
+-        welcome.cprintf(m_choice_type == C_JOB ? "background." : "species.");
++        welcome.cprintf(string(" Please select your ")
++                        + (m_choice_type == C_JOB ? "background." : "species."));
+         m_vbox->add_child(make_shared<Text>(welcome));
+ 
+         descriptions = make_shared<Switcher>();
+diff --git a/crawl-ref/source/output.cc b/crawl-ref/source/output.cc
+index 1cd60c4..1434680 100644
+--- a/crawl-ref/source/output.cc
++++ b/crawl-ref/source/output.cc
+@@ -1,3 +1,4 @@
++// Changed for the unofficial Ukrainian version uk1, December 2026; see README-UK.md.
+ /**
+  * @file
+  * @brief Functions used to print player related info.
+@@ -31,6 +32,7 @@
+ #include "jobs.h"
+ #include "lang-fake.h"
+ #include "libutil.h"
++#include "localise.h"
+ #include "macro.h" // command_to_string
+ #include "menu.h"
+ #include "message.h"
+@@ -774,7 +776,7 @@ static void _print_stats_noise(int x, int y)
+     bool silence = silenced(you.pos());
+     int level = silence ? 0 : you.get_noise_perception(true);
+     textcolour(HUD_CAPTION_COLOUR);
+-    CPRINTF("Noise: ");
++    CPRINTF("%s", loc_caption("Noise: ").c_str());
+     colour_t noisecolour;
+ 
+     // This is calibrated roughly so that in an open-ish area:
+@@ -869,7 +871,7 @@ static void _print_stats_gold(int x, int y)
+     if (!_is_using_small_layout())
+     {
+         CGOTOXY(x, y, GOTO_STAT);
+-        CPRINTF("Gold:");
++        CPRINTF("%s", loc_caption("Gold:").c_str());
+         CGOTOXY(x+6, y, GOTO_STAT);
+     }
+     else
+@@ -913,7 +915,7 @@ static void _print_stats_mp(int x, int y)
+     }
+ 
+     textcolour(HUD_CAPTION_COLOUR);
+-    CPRINTF(player_drained() ? "MP: " : "Magic:  ");
++    CPRINTF("%s", loc_caption(player_drained() ? "MP: " : "Magic:  ").c_str());
+     textcolour(mp_colour);
+     CPRINTF("%d", you.magic_points);
+     if (!boosted)
+@@ -979,7 +981,7 @@ static void _print_stats_hp(int x, int y)
+     // Health: xxx/yyy (zzz)
+     CGOTOXY(x, y, GOTO_STAT);
+     textcolour(HUD_CAPTION_COLOUR);
+-    CPRINTF(player_drained() ? "HP: " : "Health: ");
++    CPRINTF("%s", loc_caption(player_drained() ? "HP: " : "Health: ").c_str());
+     textcolour(hp_colour);
+     CPRINTF("%d", you.hp);
+     if (!boosted)
+@@ -1028,12 +1030,14 @@ static short _get_stat_colour(stat_type stat)
+ 
+ static void _print_stat(stat_type stat, int x, int y)
+ {
+-    CGOTOXY(x+5, y, GOTO_STAT);
++    // Translated captions of the statistics are one letter longer.
++    const bool wide = loc_active() && !_is_using_small_layout();
++    CGOTOXY(x + (wide ? 6 : 5), y, GOTO_STAT);
+ 
+     textcolour(_get_stat_colour(stat));
+     CPRINTF("%d", you.stat(stat, false));
+     if (!_is_using_small_layout())
+-        CPRINTF("    ");
++        CPRINTF(wide ? "   " : "    ");
+ }
+ 
+ static void _print_stats_doom(int x, int y)
+@@ -1111,23 +1115,26 @@ static void _print_stats_ac(int x, int y)
+         ac += make_stringf("(%d%%) ", you.gdr_perc(false));
+ #endif
+     textcolour(text_col);
+-    CGOTOXY(x+4, y, GOTO_STAT);
+-    CPRINTF("%-12s", ac.c_str());
++    const bool wide = loc_active() && !_is_using_small_layout();
++    const int value_x = x + (wide ? 7 : 4);
++    CGOTOXY(value_x, y, GOTO_STAT);
++    CPRINTF(wide ? "%-10s" : "%-12s", ac.c_str());
+ 
+     // SH: (two lines lower)
+     text_col = _colour_from_stat_mod(you.temp_sh_mod());
+ 
+     string sh = make_stringf("%2d ", player_displayed_shield_class());
+     textcolour(text_col);
+-    CGOTOXY(x+4, y+2, GOTO_STAT);
+-    CPRINTF("%-12s", sh.c_str());
++    CGOTOXY(value_x, y+2, GOTO_STAT);
++    CPRINTF(wide ? "%-10s" : "%-12s", sh.c_str());
+ 
+     you.redraw_armour_class = false;
+ }
+ 
+ static void _print_stats_ev(int x, int y)
+ {
+-    CGOTOXY(x+4, y, GOTO_STAT);
++    CGOTOXY(x + (loc_active() && !_is_using_small_layout() ? 7 : 4), y,
++            GOTO_STAT);
+ 
+     // Color EV based on whether temporary effects are raising or lowering it
+     const int bonus = you.evasion_scaled(100) - you.evasion_scaled(100, false);
+@@ -1161,7 +1168,7 @@ static void _print_unarmed_name()
+     CPRINTF("%s", slot_name.c_str());
+     textcolour(get_form()->uc_colour);
+     const int max_name_width = crawl_view.hudsz.x - slot_name.size();
+-    CPRINTF("%s", chop_string(you.unarmed_attack_name(),
++    CPRINTF("%s", chop_string(loc(you.unarmed_attack_name()),
+                               max_name_width).c_str());
+     textcolour(LIGHTGREY);
+ }
+@@ -1174,7 +1181,7 @@ static void _print_weapon_name(const item_def &weapon, int width)
+     CPRINTF("%s", slot_name.c_str());
+     textcolour(wielded_weapon_colour(weapon));
+     const int max_name_width = width - slot_name.size();
+-    const string name = weapon.name(DESC_PLAIN, true);
++    const string name = loc(weapon.name(DESC_PLAIN, true));
+     CPRINTF("%s", chop_string(name, max_name_width).c_str());
+     textcolour(LIGHTGREY);
+ }
+@@ -1219,7 +1226,7 @@ static void _print_stats_qv(int y)
+         return;
+     }
+ 
+-    formatted_string qdesc = quiver::get_secondary_action()->quiver_description();
++    formatted_string qdesc = loc(quiver::get_secondary_action()->quiver_description());
+ #ifdef USE_TILE_LOCAL
+     const int max_width = crawl_view.hudsz.x - (_is_using_small_layout() ? 0 : 4);
+ #else
+@@ -1276,9 +1283,9 @@ static void _add_status_light_to_out(int i, vector<status_light>& out)
+     if (fill_status_info(i, inf) && !inf.light_text.empty())
+     {
+         if (!inf.light_text_formatted.empty())
+-            out.emplace_back(formatted_string::parse_string(inf.light_text_formatted), i);
++            out.emplace_back(loc(formatted_string::parse_string(inf.light_text_formatted)), i);
+         else
+-            out.emplace_back(formatted_string(inf.light_text, inf.light_colour), i);
++            out.emplace_back(formatted_string(loc(inf.light_text), inf.light_colour), i);
+     }
+ }
+ 
+@@ -1417,6 +1424,15 @@ static void _print_status_lights(int y)
+     you.redraw_status_lights = false;
+ }
+ 
++/// The character's title, translated (the names of titles often mean something
++/// else in other places, so they are looked up on their own).
++static string _loc_title()
++{
++    const string title = player_title(false);
++    const string found = loc("title: " + title);
++    return starts_with(found, "title: ") ? title : found;
++}
++
+ static void _draw_wizmode_flag(const char *word)
+ {
+     textcolour(LIGHTMAGENTA);
+@@ -1428,7 +1444,8 @@ static void _draw_wizmode_flag(const char *word)
+ static void _redraw_title()
+ {
+     const unsigned int WIDTH = crawl_view.hudsz.x;
+-    string title = filtered_lang(player_title());
++    string title = loc_active() ? ", " + _loc_title()
++                                : filtered_lang(player_title());
+     title = you.your_name + title;
+     const bool small_layout = _is_using_small_layout();
+ 
+@@ -1472,7 +1489,7 @@ static void _redraw_title()
+     // Minotaur [of God] [Piety]
+     textcolour(YELLOW);
+     CGOTOXY(1, 2, GOTO_STAT);
+-    string species = player_species_name();
++    string species = loc(player_species_name());
+     NOWRAP_EOL_CPRINTF("%s", species.c_str());
+     if (you_worship(GOD_NO_GOD))
+     {
+@@ -1503,9 +1520,9 @@ static void _redraw_title()
+             god = "";
+         }
+         else
+-            god = " of ";
+-        god += you_worship(GOD_JIYVA) ? god_name_jiyva(true)
+-                                      : god_name(you.religion);
++            god = loc_active() ? ", " : " of ";
++        god += loc(you_worship(GOD_JIYVA) ? god_name_jiyva(true)
++                                          : god_name(you.religion));
+         NOWRAP_EOL_CPRINTF("%s", god.c_str());
+         formatted_string piety = formatted_string::parse_string(_god_asterisks(true));
+         textcolour(_god_status_colour(YELLOW));
+@@ -1597,7 +1614,7 @@ void print_stats()
+     {
+         CGOTOXY(1, 8 - rows_hidden, GOTO_STAT);
+         textcolour(Options.status_caption_colour);
+-        CPRINTF("XL: ");
++        CPRINTF("%s", loc_caption("XL: ").c_str());
+         if (_is_using_small_layout())
+             CGOTOXY(5, 8, GOTO_STAT);
+         textcolour(HUD_VALUE_COLOUR);
+@@ -1608,7 +1625,7 @@ void print_stats()
+         {
+             textcolour(Options.status_caption_colour);
+             if (!_is_using_small_layout())
+-                CPRINTF("Next: ");
++                CPRINTF("%s", loc_caption("Next: ").c_str());
+             else
+                 CGOTOXY(14, 8, GOTO_STAT);
+             textcolour(HUD_VALUE_COLOUR);
+@@ -1649,7 +1666,7 @@ void print_stats_level()
+ 
+     CGOTOXY(19, ypos, GOTO_STAT);
+     textcolour(HUD_CAPTION_COLOUR);
+-    CPRINTF("Place: ");
++    CPRINTF("%s", loc_caption("Place: ").c_str());
+ 
+     if (_is_using_small_layout())
+         CGOTOXY(26, ypos, GOTO_STAT);
+@@ -1657,10 +1674,16 @@ void print_stats_level()
+ #ifdef DEBUG_DIAGNOSTICS
+     CPRINTF("(%d) ", env.absdepth0 + 1);
+ #endif
+-    CPRINTF("%s", _level_description_string_hud().c_str());
++    CPRINTF("%s", loc(_level_description_string_hud()).c_str());
+     clear_to_end_of_line();
+ }
+ 
++// The translated names need more room than the small layout has.
++static string _stat_caption(const string &text)
++{
++    return _is_using_small_layout() ? text : loc(text);
++}
++
+ void draw_border()
+ {
+     textcolour(HUD_CAPTION_COLOUR);
+@@ -1685,18 +1708,18 @@ void draw_border()
+     int dex_pos = sh_pos;
+ 
+     // "Health:" and "Magic:" printed elsewhere
+-    CGOTOXY(1, ac_pos, GOTO_STAT); CPRINTF("AC:");
+-    CGOTOXY(1, ev_pos, GOTO_STAT); CPRINTF("EV:");
+-    CGOTOXY(1, sh_pos, GOTO_STAT); CPRINTF("SH:");
++    CGOTOXY(1, ac_pos, GOTO_STAT); CPRINTF("%s", _stat_caption("AC:").c_str());
++    CGOTOXY(1, ev_pos, GOTO_STAT); CPRINTF("%s", _stat_caption("EV:").c_str());
++    CGOTOXY(1, sh_pos, GOTO_STAT); CPRINTF("%s", _stat_caption("SH:").c_str());
+ 
+-    CGOTOXY(19, str_pos, GOTO_STAT); CPRINTF("Str:");
+-    CGOTOXY(19, int_pos, GOTO_STAT); CPRINTF("Int:");
+-    CGOTOXY(19, dex_pos, GOTO_STAT); CPRINTF("Dex:");
++    CGOTOXY(19, str_pos, GOTO_STAT); CPRINTF("%s", _stat_caption("Str:").c_str());
++    CGOTOXY(19, int_pos, GOTO_STAT); CPRINTF("%s", _stat_caption("Int:").c_str());
++    CGOTOXY(19, dex_pos, GOTO_STAT); CPRINTF("%s", _stat_caption("Dex:").c_str());
+ 
+     // "XL:" and "Place:" printed elsewhere
+     // "Noise:" printed elsewhere
+     CGOTOXY(19, ac_pos + 4, GOTO_STAT);
+-    CPRINTF(Options.show_game_time ? "Time:" : "Turn:");
++    CPRINTF("%s", loc_caption(Options.show_game_time ? "Time:" : "Turn:").c_str());
+ }
+ 
+ #ifndef USE_TILE_LOCAL
+@@ -2109,7 +2132,7 @@ static string _stealth_bar(int label_length, int sw)
+     string bar;
+     //no colouring
+     bar += _determine_colour_string(0, 5);
+-    bar += chop_string("Stlth", label_length);
++    bar += chop_string(loc("Stlth"), label_length);
+ 
+     const int unadjusted_pips = stealth_pips();
+     const int bar_len = 10;
+@@ -2125,7 +2148,7 @@ static string _stealth_bar(int label_length, int sw)
+     linebreak_string(bar, sw);
+     return bar;
+ }
+-static string _status_mut_rune_list(int sw);
++static string _status_mut_rune_list(int sw, bool localised = false);
+ 
+ static void _append_overview_screen_item(column_composer& cols,
+                                          vector<char>& equip_chars,
+@@ -2214,15 +2237,16 @@ static void _print_overview_screen_equip(column_composer& cols,
+ 
+ static string _overview_screen_title(int sw)
+ {
+-    string title = player_title() + " ";
++    string title = (loc_active() ? ", " + _loc_title()
++                                 : player_title()) + " ";
+ 
+-    string species_job = make_stringf("(%s %s)",
+-                                      species::name(you.species).c_str(),
+-                                      get_job_name(you.char_class));
++    string species_job = make_stringf(loc_active() ? "(%s, %s)" : "(%s %s)",
++                                      loc(species::name(you.species)).c_str(),
++                                      loc(get_job_name(you.char_class)).c_str());
+ 
+     handle_real_time();
+-    string time_turns = make_stringf(" Turns: %d, Time: ", you.num_turns)
+-                      + make_time_string(you.real_time(), true);
++    string time_turns = loc(make_stringf(" Turns: %d, Time: ", you.num_turns)
++                            + make_time_string(you.real_time(), true));
+ 
+     const int char_width = strwidth(species_job);
+     const int title_width = strwidth(title);
+@@ -2547,7 +2571,7 @@ static string _resist_composer(const char * name, int spacing, int value,
+                          || type == MR_NO_FLAGS && value == WILL_INVULN);
+ 
+     string colour = _determine_colour_string(value, max, immune);
+-    out += chop_string(name, spacing);
++    out += chop_string(loc(name), spacing);
+     out += desc_resist(value, max, immune);
+ 
+     if ((!Options.show_resist_percent) || type == MR_NO_FLAGS)
+@@ -2640,7 +2664,7 @@ static vector<formatted_string> _get_overview_resistances(
+     out += _stealth_bar(cwidth, 20) + "\n";
+ 
+     const int regen = player_regen() + (player_indomitable_regen_rate() * 10); // round up
+-    out += chop_string("HPRegen", cwidth);
++    out += chop_string(loc("HPRegen"), cwidth);
+     out += make_stringf("%s%d.%02d%s/turn\n",
+                             you.duration[DUR_INDOMITABLE] ? "<lightblue>" : "",
+                             regen/100, regen%100,
+@@ -2648,7 +2672,7 @@ static vector<formatted_string> _get_overview_resistances(
+ 
+     if (!you.has_mutation(MUT_HP_CASTING))
+     {
+-        out += chop_string("MPRegen", cwidth);
++        out += chop_string(loc("MPRegen"), cwidth);
+ #if TAG_MAJOR_VERSION == 34
+         const bool etheric = you.unrand_equipped(UNRAND_ETHERIC_CAGE);
+         const int mp_regen = player_mp_regen() //round up
+@@ -2710,7 +2734,7 @@ void print_overview_screen()
+     }
+ 
+     overview.add_text("\n");
+-    overview.add_text(_status_mut_rune_list(num_cols));
++    overview.add_text(_status_mut_rune_list(num_cols, true));
+     overview.show();
+ }
+ 
+@@ -2735,9 +2759,9 @@ string dump_overview_screen()
+     }
+     text += "\n";
+ 
+-    text += formatted_string::parse_string(_status_mut_rune_list(80));
++    text += formatted_string::parse_string(_status_mut_rune_list(80, true));
+ 
+-    string ability_list = formatted_string::parse_string(print_abilities());
++    string ability_list = formatted_string::parse_string(loc_markup(print_abilities()));
+     linebreak_string(ability_list, 80);
+     text += ability_list;
+ 
+@@ -2884,7 +2908,7 @@ static string _extra_passive_effects()
+ 
+ /// Creates rows of short descriptions for current status effects, mutations,
+ /// and runes/Orbs of Zot.
+-static string _status_mut_rune_list(int sw)
++static string _status_mut_rune_list(int sw, bool localised)
+ {
+     // print passive information
+     string text = "<w>%:</w> ";
+@@ -2941,6 +2965,30 @@ static string _status_mut_rune_list(int sw)
+                                          ", ", ", ").c_str());
+     }
+ 
++    // Translate the lists before they are wrapped: afterwards an element could
++    // be split between two lines.
++    if (localised && loc_active())
++    {
++        const string head_end = ":</w> ";
++        vector<string> parts = split_string("\n", text, false, true);
++        for (string &line : parts)
++        {
++            const size_t pos = line.find(head_end);
++            if (!starts_with(line, "<w>") || pos == string::npos)
++                continue;
++            const string mark = "<white>" + line.substr(3, pos - 3)
++                                + ":<lightgrey> ";
++            const string result = loc_markup(mark
++                                      + line.substr(pos + head_end.size()));
++            if (starts_with(result, mark))
++            {
++                line = line.substr(0, pos + head_end.size())
++                       + result.substr(mark.size());
++            }
++        }
++        text = join_strings(parts.begin(), parts.end(), "\n");
++    }
++
+     linebreak_string(text, sw);
+ 
+     return text;
+diff --git a/crawl-ref/source/precision-menu.cc b/crawl-ref/source/precision-menu.cc
+index 457fe13..eb7ad65 100644
+--- a/crawl-ref/source/precision-menu.cc
++++ b/crawl-ref/source/precision-menu.cc
+@@ -1,3 +1,4 @@
++// Changed for the unofficial Ukrainian version uk1, December 2026; see README-UK.md.
+ /**
+  * @file
+  * @brief Deprecated precision menu code.
+@@ -11,6 +12,7 @@
+ #include <functional>
+ 
+ #include "libutil.h"
++#include "localise.h"
+ #include "stringutil.h"
+ 
+ /**
+@@ -677,7 +679,7 @@ const string& TextItem::get_text() const
+  */
+ void TextItem::_wrap_text()
+ {
+-    m_render_text = m_text; // preserve original copy intact
++    m_render_text = loc_markup(m_text); // preserve original copy intact
+     int max_cols;
+     int max_lines;
+     max_cols = (m_max_coord.x - m_min_coord.x);
+@@ -954,7 +956,7 @@ void TextTileItem::render()
+         // center the text
+         // TODO wrap / chop the text
+         const int tile_offset = m_tiles.empty() ? 0 : (m_unit_height_pixels + 6);
+-        m_font_buf.add(m_text, term_colours[m_fg_colour],
++        m_font_buf.add(loc(m_text), term_colours[m_fg_colour],
+                        m_min_coord.x + 2 + tile_offset,
+                        m_min_coord.y + 2 + get_vertical_offset());
+ 
+diff --git a/crawl-ref/source/rltiles/tool/tile.cc b/crawl-ref/source/rltiles/tool/tile.cc
+index 97fcee2..cebb4d9 100644
+--- a/crawl-ref/source/rltiles/tool/tile.cc
++++ b/crawl-ref/source/rltiles/tool/tile.cc
+@@ -1,3 +1,4 @@
++// Changed for the unofficial Ukrainian version uk1, December 2026; see README-UK.md.
+ #include "tile.h"
+ 
+ #include <stdio.h>
+@@ -395,6 +396,14 @@ bool tile::texture(const tile &img)
+ #ifdef USE_TILE
+ // Suppress two warning messages which may occur as libpng reads images.
+ // XXX - Can, and should, these warnings be avoided altogether?
++// libpng gets the data through these instead of png_init_io: a FILE* must not
++// be handed to a library that has its own C runtime.
++static void _libpng_read(png_structp png_ptr, png_bytep data, png_size_t size)
++{
++    if (fread(data, 1, size, (FILE*)png_get_io_ptr(png_ptr)) != size)
++        png_error(png_ptr, "Read error");
++}
++
+ static void _libpng_warning(png_structp png_ptr, png_const_charp warning_msg)
+ {
+     auto w1 = "iCCP: known incorrect sRGB profile",
+@@ -439,7 +448,7 @@ bool tile::load(const string &new_filename)
+         return false;
+     }
+ 
+-    png_init_io(png_ptr, fp);
++    png_set_read_fn(png_ptr, fp, _libpng_read);
+ 
+     // let libpng know we already read the first 8 bytes
+     png_set_sig_bytes(png_ptr, sig_bytes);
+diff --git a/crawl-ref/source/rltiles/tool/tile_colour.cc b/crawl-ref/source/rltiles/tool/tile_colour.cc
+index 9593fb4..dfbc633 100644
+--- a/crawl-ref/source/rltiles/tool/tile_colour.cc
++++ b/crawl-ref/source/rltiles/tool/tile_colour.cc
+@@ -1,3 +1,4 @@
++// Changed for the unofficial Ukrainian version uk1, December 2026; see README-UK.md.
+ #include "tile_colour.h"
+ #include <cassert>
+ #include <vector>
+@@ -238,6 +239,19 @@ void tile_colour::change_lum(int lum_percent)
+ }
+ 
+ #ifdef USE_TILE
++// libpng gets the data through these instead of png_init_io: a FILE* must not
++// be handed to a library that has its own C runtime.
++static void _libpng_write(png_structp png_ptr, png_bytep data, png_size_t size)
++{
++    if (fwrite(data, 1, size, (FILE*)png_get_io_ptr(png_ptr)) != size)
++        png_error(png_ptr, "Write error");
++}
++
++static void _libpng_flush(png_structp png_ptr)
++{
++    fflush((FILE*)png_get_io_ptr(png_ptr));
++}
++
+ bool write_png(const char *filename, tile_colour *pixels,
+                unsigned int width, unsigned int height)
+ {
+@@ -264,7 +278,7 @@ bool write_png(const char *filename, tile_colour *pixels,
+         return false;
+     }
+ 
+-    png_init_io(png_ptr, fp);
++    png_set_write_fn(png_ptr, fp, _libpng_write, _libpng_flush);
+ 
+     int bit_depth        = 8;
+     int colour_type      = PNG_COLOR_TYPE_RGB_ALPHA;
+diff --git a/crawl-ref/source/scroller.cc b/crawl-ref/source/scroller.cc
+index cc2b224..cfd8cc2 100644
+--- a/crawl-ref/source/scroller.cc
++++ b/crawl-ref/source/scroller.cc
+@@ -1,3 +1,4 @@
++// Changed for the unofficial Ukrainian version uk1, December 2026; see README-UK.md.
+ /**
+  * @file
+  * @brief Formatted scroller
+@@ -89,6 +90,7 @@ int formatted_scroller::show()
+ #endif
+     auto text = make_shared<Text>();
+     formatted_string c = formatted_string::parse_string(contents.to_colour_string(LIGHTGRAY));
++    text->set_translate(m_translate);
+     text->set_text(c);
+     text->set_highlight_pattern(highlight, true);
+     text->set_wrap_text(!(m_flags & FS_PREWRAPPED_TEXT));
+@@ -116,6 +118,7 @@ int formatted_scroller::show()
+         if (m_contents_dirty)
+         {
+             m_contents_dirty = false;
++            text->set_translate(m_translate);
+             text->set_text(contents);
+ #ifdef USE_TILE_WEB
+             tiles.json_open_object();
+diff --git a/crawl-ref/source/scroller.h b/crawl-ref/source/scroller.h
+index 0d38976..9f514a1 100644
+--- a/crawl-ref/source/scroller.h
++++ b/crawl-ref/source/scroller.h
+@@ -1,3 +1,4 @@
++// Changed for the unofficial Ukrainian version uk1, December 2026; see README-UK.md.
+ /**
+  * @file
+  * @brief Formatted scroller
+@@ -44,6 +45,9 @@ public:
+     void scroll_to_end();
+     void set_scroll(int y);
+ 
++    /// Whether the text shown is looked up in the translation (on by default).
++    void set_translate(bool on) { m_translate = on; }
++
+     const formatted_string& get_contents() { return contents; };
+ 
+     string highlight;
+@@ -59,6 +63,7 @@ protected:
+     int m_scroll;
+ 
+     bool m_contents_dirty, m_scroll_dirty;
++    bool m_translate = true;
+ 
+     virtual maybe_bool process_key(int keyin);
+     shared_ptr<ui::Scroller> m_scroller;
+diff --git a/crawl-ref/source/skill-menu.cc b/crawl-ref/source/skill-menu.cc
+index 996b8cf..0400a97 100644
+--- a/crawl-ref/source/skill-menu.cc
++++ b/crawl-ref/source/skill-menu.cc
+@@ -1,3 +1,4 @@
++// Changed for the unofficial Ukrainian version uk1, December 2026; see README-UK.md.
+ /**
+  * @file
+  * @brief Skill menu.
+@@ -22,6 +23,7 @@
+ #include "evoke.h"
+ #include "god-passive.h" // passive_t::bondage_skill_boost
+ #include "hints.h"
++#include "localise.h"
+ #include "options.h"
+ #include "output.h"
+ #include "religion.h"
+@@ -724,7 +726,7 @@ int SkillMenuSwitch::size() const
+     if (m_states.size() <= 1)
+         return 0;
+     else
+-        return formatted_string::parse_string(m_text).width();
++        return formatted_string::parse_string(loc_markup(m_text)).width();
+ }
+ 
+ bool SkillMenuSwitch::toggle()
+@@ -754,6 +756,10 @@ void SkillMenuSwitch::update()
+     const vector<int> hotkeys = get_hotkeys();
+     ASSERT(hotkeys.size());
+     string text = make_stringf(" [<yellow>%c</yellow>] ", hotkeys[0]);
++    // "skills: useful|all" reads better than "useful|all skills" in Ukrainian.
++    const bool name_first = loc_active() && !m_name.empty();
++    if (name_first && m_name != "mode")
++        text += loc(m_name) + ": ";
+     for (auto it = m_states.begin(); it != m_states.end(); ++it)
+     {
+         if (it != m_states.begin())
+@@ -763,7 +769,7 @@ void SkillMenuSwitch::update()
+         text += make_stringf("<%s>%s</%s>", col.c_str(), get_name(*it).c_str(),
+                              col.c_str());
+     }
+-    if (m_name.empty())
++    if (m_name.empty() || name_first)
+         text += "  ";
+     else
+         text += make_stringf(" %s  ", m_name.c_str());
+diff --git a/crawl-ref/source/startup.cc b/crawl-ref/source/startup.cc
+index 0a6d2bf..f7548a0 100644
+--- a/crawl-ref/source/startup.cc
++++ b/crawl-ref/source/startup.cc
+@@ -1,3 +1,4 @@
++// Changed for the unofficial Ukrainian version uk1, December 2026; see README-UK.md.
+ /**
+  * @file
+  * @brief Collection of startup related functions and objects
+@@ -608,7 +609,9 @@ public:
+         // If the game filled in a complete name, the user will
+         // usually want to enter a new name instead of adding
+         // to the current one.
+-        input_text = make_shared<Text>(formatted_string(input_string, WHITE));
++        input_text = make_shared<Text>();
++        input_text->set_translate(false);
++        input_text->set_text(formatted_string(input_string, WHITE));
+         input_text->set_margin_for_crt(0, 0, 1, 0);
+         input_text->set_margin_for_sdl(0, 0, 10, 10);
+ 
+diff --git a/crawl-ref/source/tilereg-dgn.cc b/crawl-ref/source/tilereg-dgn.cc
+index 8350c83..567ea7c 100644
+--- a/crawl-ref/source/tilereg-dgn.cc
++++ b/crawl-ref/source/tilereg-dgn.cc
+@@ -1,3 +1,4 @@
++// Changed for the unofficial Ukrainian version uk1, December 2026; see README-UK.md.
+ #include "AppHdr.h"
+ 
+ #ifdef USE_TILE_LOCAL
+@@ -21,6 +22,7 @@
+ #include "items.h"
+ #include "jobs.h"
+ #include "libutil.h"
++#include "localise.h"
+ #include "macro.h"
+ #include "message.h"
+ #include "mon-util.h"
+@@ -875,8 +877,16 @@ bool tile_dungeon_tip(const coord_def &gc, string &tip)
+     {
+         tip = you.your_name;
+         tip += " (";
+-        tip += species::get_abbrev(you.species);
+-        tip += get_job_abbrev(you.char_class);
++        if (loc_active())
++        {
++            tip += loc(species::name(you.species)) + ", "
++                   + loc(get_job_name(you.char_class));
++        }
++        else
++        {
++            tip += species::get_abbrev(you.species);
++            tip += get_job_abbrev(you.char_class);
++        }
+         tip += ")";
+     }
+     else // non-player squares
+diff --git a/crawl-ref/source/tilereg-doll.cc b/crawl-ref/source/tilereg-doll.cc
+index 7334103..9d93dcf 100644
+--- a/crawl-ref/source/tilereg-doll.cc
++++ b/crawl-ref/source/tilereg-doll.cc
+@@ -1,9 +1,11 @@
++// Changed for the unofficial Ukrainian version uk1, December 2026; see README-UK.md.
+ #include "AppHdr.h"
+ 
+ #ifdef USE_TILE_LOCAL
+ 
+ #include "tilereg-doll.h"
+ 
++#include "localise.h"
+ #include "macro.h"
+ #include "player.h"
+ #include "state.h"
+@@ -12,6 +14,7 @@
+ #include "tilefont.h"
+ #include "tilepick-p.h"
+ #include "ui.h"
++#include "unicode.h"
+ 
+ using namespace ui;
+ 
+@@ -164,13 +167,13 @@ void DollEditRegion::render()
+         // Describe the three middle tiles.
+         float tile_name_x = (left_gutter + 2.7f) * 32.0f;
+         float tile_name_y = (edit_doll_line + 1) * 32.0f;
+-        m_font_buf.add("Custom", VColour::white, tile_name_x, tile_name_y);
++        m_font_buf.add(loc(string("Custom")), VColour::white, tile_name_x, tile_name_y);
+         tile_name_x = (left_gutter + 4.7f) * 32.0f;
+         tile_name_y = (edit_doll_line + 1) * 32.0f;
+-        m_font_buf.add("Default", VColour::white, tile_name_x, tile_name_y);
++        m_font_buf.add(loc(string("Default")), VColour::white, tile_name_x, tile_name_y);
+         tile_name_x = (left_gutter + 7) * 32.0f;
+         tile_name_y = (edit_doll_line + 1) * 32.0f;
+-        m_font_buf.add("Equip", VColour::white, tile_name_x, tile_name_y);
++        m_font_buf.add(loc(string("Equip")), VColour::white, tile_name_x, tile_name_y);
+     }
+ 
+     set_transform();
+@@ -228,13 +231,13 @@ void DollEditRegion::render()
+     string item_str = part_name;
+     float item_name_x = left_gutter * 32.0f;
+     float item_name_y = (item_line + 1) * 32.0f;
+-    m_font_buf.add(item_str, VColour::white, item_name_x, item_name_y);
++    m_font_buf.add(loc(item_str), VColour::white, item_name_x, item_name_y);
+ 
+     string doll_name;
+     doll_name = make_stringf("Doll index %d / %d", m_doll_idx, NUM_MAX_DOLLS - 1);
+     float doll_name_x = left_gutter * 32.0f;
+     float doll_name_y = (doll_line + 1) * 32.0f;
+-    m_font_buf.add(doll_name, VColour::white, doll_name_x, doll_name_y);
++    m_font_buf.add(loc(doll_name), VColour::white, doll_name_x, doll_name_y);
+ 
+     const char *mode_name[TILEP_MODE_MAX] =
+     {
+@@ -244,7 +247,7 @@ void DollEditRegion::render()
+     };
+     doll_name = make_stringf("Doll Mode: %s", mode_name[m_mode]);
+     doll_name_y += m_font->char_height() * 2.0f;
+-    m_font_buf.add(doll_name, VColour::white, doll_name_x, doll_name_y);
++    m_font_buf.add(loc(doll_name), VColour::white, doll_name_x, doll_name_y);
+ 
+     // FIXME - this should be generated in rltiles
+     const char *cat_name[TILEP_PART_MAX] =
+@@ -282,12 +285,16 @@ void DollEditRegion::render()
+ 
+         const char *sel = (m_cat_idx == i) ? "->" : "  ";
+ 
++        const string cat = loc(string(cat_name[i]));
++        info_str = make_stringf("%2s%s%s: ", sel,
++                                string(max(0, 9 - strwidth(cat)), ' ').c_str(),
++                                cat.c_str());
+         if (part == TILEP_SHOW_EQUIP)
+-            info_str = make_stringf("%2s%9s: (show equip)", sel, cat_name[i]);
++            info_str += loc(string("(show equip)"));
+         else if (!part)
+-            info_str = make_stringf("%2s%9s: (none)", sel, cat_name[i]);
++            info_str += loc(string("(none)"));
+         else
+-            info_str = make_stringf("%2s%9s: %3d/%3d", sel, cat_name[i], disp, maxp);
++            info_str += make_stringf("%3d/%3d", disp, maxp);
+         m_font_buf.add(info_str, VColour::white, info_x, info_y);
+         info_y += m_font->char_height();
+     }
+@@ -299,22 +306,22 @@ void DollEditRegion::render()
+         const float start_y = doll_name_y + height * 3;
+         const float start_x = 0;
+         m_font_buf.add(
+-            "Change parts       left/right              Confirm choice      Enter",
++            loc(string("Change parts       left/right              Confirm choice      Enter")),
+             VColour::white, start_x, start_y);
+         m_font_buf.add(
+-            "Change category    up/down                 Copy doll           Ctrl-C",
++            loc(string("Change category    up/down                 Copy doll           Ctrl-C")),
+             VColour::white, start_x, start_y + height * 1);
+         m_font_buf.add(
+-            "Change doll        0-9, Shift + arrows     Paste copied doll   Ctrl-V",
++            loc(string("Change doll        0-9, Shift + arrows     Paste copied doll   Ctrl-V")),
+             VColour::white, start_x, start_y + height * 2);
+         m_font_buf.add(
+-            "Change doll mode   m                       Randomise doll      Ctrl-R",
++            loc(string("Change doll mode   m                       Randomise doll      Ctrl-R")),
+             VColour::white, start_x, start_y + height * 3);
+         m_font_buf.add(
+-            "Save menu          Escape, Ctrl-S          Toggle equipment    *",
++            loc(string("Save menu          Escape, Ctrl-S          Toggle equipment    *")),
+             VColour::white, start_x, start_y + height * 4);
+         m_font_buf.add(
+-            "Quit menu          q, Ctrl-Q",
++            loc(string("Quit menu          q, Ctrl-Q")),
+             VColour::white, start_x, start_y + height * 5);
+     }
+ 
+diff --git a/crawl-ref/source/tilereg-grid.cc b/crawl-ref/source/tilereg-grid.cc
+index 36008fe..9bdf6d3 100644
+--- a/crawl-ref/source/tilereg-grid.cc
++++ b/crawl-ref/source/tilereg-grid.cc
+@@ -1,3 +1,4 @@
++// Changed for the unofficial Ukrainian version uk1, December 2026; see README-UK.md.
+ #include "AppHdr.h"
+ 
+ #ifdef USE_TILE_LOCAL
+@@ -6,6 +7,7 @@
+ 
+ #include "format.h"
+ #include "libutil.h"
++#include "localise.h"
+ #include "random.h"
+ #include "tile-inventory-flags.h"
+ #include "rltiles/tiledef-icons.h"
+@@ -89,7 +91,7 @@ void GridRegion::draw_desc(const char *desc)
+     if (tiles.is_using_small_layout())
+         y = wy;
+ 
+-    m_tag_font->render_string(x, y, formatted_string(desc, WHITE));
++    m_tag_font->render_string(x, y, formatted_string(loc(string(desc)), WHITE));
+ }
+ 
+ bool GridRegion::place_cursor(wm_mouse_event &event, unsigned int &item_idx)
+diff --git a/crawl-ref/source/tilereg-stat.cc b/crawl-ref/source/tilereg-stat.cc
+index 5dd5fd6..ae0c74c 100644
+--- a/crawl-ref/source/tilereg-stat.cc
++++ b/crawl-ref/source/tilereg-stat.cc
+@@ -1,3 +1,4 @@
++// Changed for the unofficial Ukrainian version uk1, December 2026; see README-UK.md.
+ #include "AppHdr.h"
+ 
+ #ifdef USE_TILE_LOCAL
+@@ -7,6 +8,7 @@
+ #include "command.h"
+ #include "format.h"
+ #include "libutil.h"
++#include "localise.h"
+ #include "macro.h"
+ #include "menu.h"
+ #include "output.h"
+@@ -53,8 +55,8 @@ bool StatRegion::update_tip_text(string& tip)
+     if (status >= 0 && fill_status_info(status, inf))
+     {
+         // Strip any formatting, as the tooltip doesn't handle it.
+-        tip = formatted_string::parse_string(
+-                    status_light_description(inf)).tostring();
++        tip = loc(formatted_string::parse_string(
++                    status_light_description(inf)).tostring());
+         // Wrap the string. Width chosen to be roughly the size of the status
+         // area in a full screen layout.
+         linebreak_string(tip, 48);
+diff --git a/crawl-ref/source/tilesdl.cc b/crawl-ref/source/tilesdl.cc
+index 73390a4..bcf5e20 100644
+--- a/crawl-ref/source/tilesdl.cc
++++ b/crawl-ref/source/tilesdl.cc
+@@ -1,3 +1,4 @@
++// Changed for the unofficial Ukrainian version uk1, December 2026; see README-UK.md.
+ #include "AppHdr.h"
+ 
+ #ifdef USE_TILE_LOCAL
+@@ -13,6 +14,7 @@
+ #include "files.h"
+ #include "glwrapper.h"
+ #include "libutil.h"
++#include "localise.h"
+ #include "map-knowledge.h"
+ #include "menu.h"
+ #include "message.h"
+@@ -702,7 +704,11 @@ int TilesFramework::getch_ck()
+                     // update_alt_text() handlers may depend on data set in handle_mouse() handler
+                     m_region_msg->alt_text().clear();
+                     if (m_cur_loc.reg)
+-                        m_cur_loc.reg->update_alt_text(m_region_msg->alt_text());
++                    {
++                        string &alt = m_region_msg->alt_text();
++                        m_cur_loc.reg->update_alt_text(alt);
++                        alt = loc_markup(alt);
++                    }
+                     if (prev_msg_alt_text != m_region_msg->alt_text())
+                     {
+                         prev_msg_alt_text = m_region_msg->alt_text();
+@@ -763,6 +769,7 @@ int TilesFramework::getch_ck()
+                             continue;
+                         if (reg->update_tip_text(m_tooltip))
+                         {
++                            m_tooltip = loc(m_tooltip);
+                             set_need_redraw();
+                             break;
+                         }
+@@ -1459,7 +1466,9 @@ void TilesFramework::add_text_tag(text_tag_type type, const string &tag,
+ {
+     if (in_headless_mode())
+         return;
+-    m_region_tile->add_text_tag(type, tag, gc);
++    // The name of the player character is not a word to translate.
++    m_region_tile->add_text_tag(type, tag == you.your_name ? tag : loc(tag),
++                                gc);
+ }
+ 
+ void TilesFramework::add_text_tag(text_tag_type /*type*/, const monster_info& mon)
+@@ -1478,7 +1487,9 @@ void TilesFramework::add_text_tag(text_tag_type /*type*/, const monster_info& mo
+     {
+         // Beautification hack. "Foo's ghost" is a little bit
+         // verbose as a tag. "Foo" on its own should be sufficient.
+-        tiles.add_text_tag(TAG_NAMED_MONSTER, mon.mname, gc);
++        // Not translated: this is the name of a dead player character.
++        if (!in_headless_mode())
++            m_region_tile->add_text_tag(TAG_NAMED_MONSTER, mon.mname, gc);
+     }
+     else
+         tiles.add_text_tag(TAG_NAMED_MONSTER, mon.proper_name(DESC_PLAIN), gc);
+diff --git a/crawl-ref/source/ui.cc b/crawl-ref/source/ui.cc
+index b36683d..bd57ae1 100644
+--- a/crawl-ref/source/ui.cc
++++ b/crawl-ref/source/ui.cc
+@@ -1,3 +1,4 @@
++// Changed for the unofficial Ukrainian version uk1, December 2026; see README-UK.md.
+ /**
+  * @file
+  * @brief Hierarchical layout system.
+@@ -17,6 +18,7 @@
+ #include "tileweb.h"
+ #include "unicode.h"
+ #include "libutil.h"
++#include "localise.h"
+ #include "windowmanager.h"
+ #include "ui-scissor.h"
+ 
+@@ -631,8 +633,9 @@ Text::Text()
+ #endif
+ }
+ 
+-void Text::set_text(const formatted_string &fs)
++void Text::set_text(const formatted_string &source)
+ {
++    const formatted_string fs = m_translate ? loc(source) : source;
+     if (fs == m_text)
+         return;
+     m_text.clear();
+diff --git a/crawl-ref/source/ui.h b/crawl-ref/source/ui.h
+index b4b890c..6696d08 100644
+--- a/crawl-ref/source/ui.h
++++ b/crawl-ref/source/ui.h
+@@ -1,3 +1,4 @@
++// Changed for the unofficial Ukrainian version uk1, December 2026; see README-UK.md.
+ /**
+  * @file
+  * @brief Hierarchical layout system.
+@@ -749,6 +750,8 @@ public:
+     }
+ 
+     void set_text(const formatted_string &fs);
++    /// Turn off translation, for text that the player typed.
++    void set_translate(bool on) { m_translate = on; }
+     void set_text(const string& text)
+     {
+         set_text(formatted_string(text));
+@@ -761,6 +764,7 @@ public:
+ 
+     void set_font(FontWrapper *font);
+     void set_highlight_pattern(string pattern, bool hl_line = false);
++    bool m_translate = true;
+ 
+     void _render() override;
+     SizeReq _get_preferred_size(Direction dim, int prosp_width) override;
+diff --git a/crawl-ref/source/windowmanager-sdl.cc b/crawl-ref/source/windowmanager-sdl.cc
+index d5d1a42..96c6c90 100644
+--- a/crawl-ref/source/windowmanager-sdl.cc
++++ b/crawl-ref/source/windowmanager-sdl.cc
+@@ -1,3 +1,4 @@
++// Changed for the unofficial Ukrainian version uk1, December 2026; see README-UK.md.
+ #include "AppHdr.h"
+ 
+ #ifdef USE_TILE_LOCAL
+@@ -949,6 +950,36 @@ int SDLWrapper::wait_event(wm_event *event, int timeout)
+     if (sdlevent.type != SDL_TEXTINPUT)
+         prev_keycode = 0;
+ 
++    // Test aid: F24 moves a pretended mouse to the place written in the file
++    // named by CRAWL_LOC_MOUSE, and the real mouse is ignored.
++    static const char *mouse_file = getenv("CRAWL_LOC_MOUSE");
++    static bool moved = false;
++    if (mouse_file)
++    {
++        if (sdlevent.type == SDL_KEYDOWN
++            && sdlevent.key.keysym.scancode == SDL_SCANCODE_F24)
++        {
++            SDL_MouseMotionEvent fake = {};
++            if (FILE *f = fopen_u(mouse_file, "r"))
++            {
++                if (fscanf(f, "%d %d", &fake.x, &fake.y) == 2)
++                {
++                    event->type = WME_MOUSEMOTION;
++                    _translate_event(fake, event->mouse_event);
++                    moved = true;
++                }
++                fclose(f);
++                return event->type == WME_MOUSEMOTION;
++            }
++            return 0;
++        }
++        if (sdlevent.type == SDL_MOUSEMOTION || sdlevent.type == SDL_KEYUP
++            || sdlevent.type == SDL_WINDOWEVENT && moved)
++        {
++            return 0;
++        }
++    }
++
+     // translate the SDL_Event into the almost-analogous wm_event
+     switch (sdlevent.type)
+     {
+@@ -1328,16 +1359,12 @@ bool SDLWrapper::load_texture(GenericTexture *tex, const char *filename,
+ SDL_Surface *SDLWrapper::load_image(const char *file) const
+ {
+     SDL_Surface *surf = nullptr;
+-    FILE *imgfile = fopen_u(file, "rb");
+-    if (imgfile)
++    // SDL opens the file itself (the name is UTF-8 on every system): a FILE*
++    // must not be handed to a library that has its own C runtime.
++    if (SDL_RWops *rw = SDL_RWFromFile(file, "rb"))
+     {
+-        SDL_RWops *rw = SDL_RWFromFP(imgfile, SDL_FALSE);
+-        if (rw)
+-        {
+-            surf = IMG_Load_RW(rw, 0);
+-            SDL_RWclose(rw);
+-        }
+-        fclose(imgfile);
++        surf = IMG_Load_RW(rw, 0);
++        SDL_RWclose(rw);
+     }
+ 
+     if (!surf)

@@ -1,0 +1,17 @@
+# Готові збірки публікуються у випусках (Releases), а не в історії git
+/crawl/
+/build/
+/release/
+*.exe
+*.dll
+*.zip
+*.torrent
+
+# Python / IDE / OS
+__pycache__/
+*.py[cod]
+.venv/
+.vs/
+.vscode/
+.DS_Store
+Thumbs.db

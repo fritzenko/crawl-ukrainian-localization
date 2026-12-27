@@ -1,0 +1,12 @@
+? - help=? - довідка
+v - describe=v - опис
+. - travel=. - іти туди
+g - get item=g - узяти предмет
+Dir - move target=напрямок - змінити ціль
+Dir - look around=напрямок - огляд
+f - activate=f - застосувати
+Shift-Dir - straight line=Shift+напрямок - пряма лінія
+Shift-Dir - straight line.=Shift+напрямок - пряма лінія
+Q - select action=Q - обрати дію
+( or ) - cycle=( або ) - інша дія
+p - you=p - ви

@@ -1,0 +1,23 @@
+# Titles of the first rank (skill_titles in skills.cc)
+Trooper => вояк
+Cutter => різальник
+Slasher => рубака
+Chopper => лісоруб
+Cudgeller => палічник
+Spear-Bearer => списоносець
+Hurler => метальник
+Shield-Bearer => щитоносець
+Ruffian => забіяка
+Magician => чаклун
+Conjurer => чаротворець
+Caller => прикликач
+Grave Robber => гробокопач
+Grasshopper => коник-стрибунець
+Tinkerer => майструвальник
+Firebug => палій
+Chiller => морозник
+Digger => копач
+Apothecary => аптекар
+Unbeliever => невірець
+Charlatan => шарлатан
+Changeling => перевертень
